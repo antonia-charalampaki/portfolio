@@ -1,6 +1,6 @@
 // Knowledge base and rules for the résumé chatbot. Edit this file when your CV changes.
 export const KB = `
-NAME: Antonia Charalampaki (Αντωνία Χαραλαμπάκη). Based in Heraklion, Crete, Greece.
+NAME: Antonia Charalampaki (Αντωνία Χαραλαμπάκη). Based in Greece and open to remote work.
 HEADLINE: Software Engineer | Backend Developer | AI & Cybersecurity enthusiast. Open to junior roles in software engineering, backend, full-stack, AI or cybersecurity. Plans to continue further studies (e.g. a master's) alongside professional work.
 EDUCATION: BSc in Computer Science, University of Crete, 2022 – July 2026 (graduated). Coursework: Algorithms, Operating Systems, Computer Networking, Compilers, Files & Databases, Assembly (RISC-V).
 EXPERIENCE 1: Junior Backend Developer Intern at Fairlo TechHub, Jun–Sep 2025. Developed Node.js backend functionality for an internal notification system supporting workflows for 10,000+ customers (notifications triggered by code events). Integrated backend logic with an external email service to send automated, personalised emails from predefined templates. Worked on data flows with external services, reliability, debugging and consistency. She was offered a full-time job and declined in order to finish her final year and thesis.
