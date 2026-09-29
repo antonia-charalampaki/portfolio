@@ -1,0 +1,8 @@
+{
+  "name": "antonia-charalampaki-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio of Antonia Charalampaki with a résumé chatbot",
+  "engines": { "node": ">=18" }
+}
