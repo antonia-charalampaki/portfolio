@@ -57,10 +57,7 @@ nav.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .links a{font-size:.88rem;font-weight:600;text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:999px;transition:color .2s,background .2s}
 .links a:hover{color:var(--fg);background:var(--surface-2)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.lang button{all:unset;cursor:pointer;font:600 .75rem/1 var(--f-mono);padding:6px 10px;border-radius:999px;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-@media (max-width:760px){.links{display:none}.lang{margin-left:auto}}
+@media (max-width:760px){.links{display:none}}
 
 /* hero */
 .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(48px,9vw,110px) clamp(40px,6vw,72px)}
@@ -203,9 +200,9 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
 .m .dots{display:inline-flex;gap:4px}.m .dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bob 1s infinite}
 .m .dots i:nth-child(2){animation-delay:.15s}.m .dots i:nth-child(3){animation-delay:.3s}
 @keyframes bob{50%{transform:translateY(-4px);opacity:.5}}
-.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
-.sugg button{all:unset;cursor:pointer;font:500 .78rem var(--f-body);padding:7px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
-.sugg button:hover{color:var(--fg);border-color:var(--coral)}
+.opts{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 4px;animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+.opts button{all:unset;cursor:pointer;font:600 .8rem var(--f-body);padding:8px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--coral) 45%,var(--line));color:var(--fg);background:var(--surface)}
+.opts button:hover,.opts button:focus-visible{color:var(--fg);border-color:var(--coral);background:var(--surface-2)}
 .chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
 .chat input{flex:1;min-width:0;font:500 .92rem var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .chat input:focus{outline:none;border-color:var(--coral)}
@@ -230,15 +227,11 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <div class="wrap">
     <a class="logo" href="#top"><b>AC</b><span>antonia.dev</span></a>
     <div class="links">
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#experience" data-i18n="nav.exp">Experience</a>
-      <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" id="lang-el" data-lang="el" aria-pressed="false">ΕΛ</button>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -247,18 +240,18 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <header class="hero">
     <div>
       <div class="coords">
-        <span class="pill"><span class="dot"></span><span data-i18n="hero.status">Open to junior roles</span></span>
-        <span class="pill" data-i18n="hero.loc">Greece · Remote</span>
+        <span class="pill"><span class="dot"></span><span>Open to junior roles</span></span>
+        <span class="pill">Greece · Remote</span>
       </div>
       <h1><span>Antonia</span><span class="grad">Charalampaki</span></h1>
       <div class="role" aria-live="polite"><span id="role">Software Engineer</span><span class="cursor">&nbsp;</span></div>
-      <p class="pitch" data-i18n="hero.pitch">Computer Science graduate from the University of Crete. I build backend systems, experiment with LLMs and RAG, and like understanding how things work down to the packet and the bytecode.</p>
+      <p class="pitch">Computer Science graduate from the University of Crete. I build backend systems, experiment with LLMs and RAG, and like understanding how things work down to the packet and the bytecode.</p>
       <div class="ctas">
         <button class="btn primary" type="button" id="cta-chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-          <span data-i18n="hero.ask">Chat with me</span>
+          <span>Chat with me</span>
         </button>
-        <a class="btn" href="#projects"><span data-i18n="hero.work">See my work</span> →</a>
+        <a class="btn" href="#projects"><span>See my work</span> →</a>
       </div>
     </div>
     <div class="term" aria-label="Terminal summary">
@@ -268,29 +261,29 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   </header>
 
   <div class="stats">
-    <div><strong class="grad" data-count="10000" data-suffix="+">10,000+</strong><span data-i18n="stat.1">customers reached by the notification backend I built</span></div>
-    <div><strong class="grad" data-count="800" data-suffix="+">800+</strong><span data-i18n="stat.2">guests at events I helped coordinate</span></div>
-    <div><strong class="grad">C2</strong><span data-i18n="stat.3">English, alongside native Greek</span></div>
+    <div><strong class="grad" data-count="10000" data-suffix="+">10,000+</strong><span>customers reached by the notification backend I built</span></div>
+    <div><strong class="grad" data-count="800" data-suffix="+">800+</strong><span>guests at events I helped coordinate</span></div>
+    <div><strong class="grad">C2</strong><span>English, alongside native Greek</span></div>
   </div>
 
   <section class="block" id="about">
     <div class="sec-head">
       <span class="eyebrow">// about</span>
-      <h2 data-i18n="about.title">Engineer by training, curious by default</h2>
+      <h2>Engineer by training, curious by default</h2>
     </div>
     <div class="about">
       <div>
-        <p data-i18n="about.p1">I graduated in Computer Science from the University of Crete in July 2026. My foundation covers TypeScript, JavaScript, Java, Python, C/C++ and SQL, plus relational databases, networking and software testing.</p>
-        <p data-i18n="about.p2">During my internship at Fairlo TechHub I worked on a Node.js notification system serving more than 10,000 customers. I was offered a full-time role and chose to finish my degree first.</p>
-        <p data-i18n="about.p3">Right now I'm exploring AI and data: building assistant prototypes, working with embeddings, vector search and RAG, and using AI coding tools as part of a disciplined workflow where I review, test and verify what they produce.</p>
-        <p data-i18n="about.p4">Years of customer-facing work alongside my studies taught me to stay calm under pressure, communicate clearly and own my tasks.</p>
+        <p>I graduated in Computer Science from the University of Crete in July 2026. My foundation covers TypeScript, JavaScript, Java, Python, C/C++ and SQL, plus relational databases, networking and software testing.</p>
+        <p>During my internship at Fairlo TechHub I worked on a Node.js notification system serving more than 10,000 customers. I was offered a full-time role and chose to finish my degree first.</p>
+        <p>Right now I'm exploring AI and data: building assistant prototypes, working with embeddings, vector search and RAG, and using AI coding tools as part of a disciplined workflow where I review, test and verify what they produce.</p>
+        <p>Years of customer-facing work alongside my studies taught me to stay calm under pressure, communicate clearly and own my tasks.</p>
       </div>
       <dl class="glass facts">
-        <div><dt data-i18n="f.based">Location</dt><dd data-i18n="f.basedv">Greece · Remote</dd></div>
-        <div><dt data-i18n="f.degree">Degree</dt><dd data-i18n="f.degreev">BSc Computer Science</dd></div>
-        <div><dt data-i18n="f.focus">Focus</dt><dd data-i18n="f.focusv">Backend · AI/Data · GenAI</dd></div>
-        <div><dt data-i18n="f.lang">Languages</dt><dd data-i18n="f.langv">Greek, English (C2)</dd></div>
-        <div><dt data-i18n="f.looking">Looking for</dt><dd data-i18n="f.lookingv">Junior developer roles</dd></div>
+        <div><dt>Location</dt><dd>Greece · Remote</dd></div>
+        <div><dt>Degree</dt><dd>BSc Computer Science</dd></div>
+        <div><dt>Focus</dt><dd>Backend · AI/Data · GenAI</dd></div>
+        <div><dt>Languages</dt><dd>Greek, English (C2)</dd></div>
+        <div><dt>Looking for</dt><dd>Junior developer roles</dd></div>
       </dl>
     </div>
   </section>
@@ -298,7 +291,7 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <section class="block" id="experience">
     <div class="sec-head">
       <span class="eyebrow">// experience</span>
-      <h2 data-i18n="exp.title">Where I've worked</h2>
+      <h2>Where I've worked</h2>
     </div>
     <div class="tl" id="jobs"></div>
   </section>
@@ -306,8 +299,8 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <section class="block" id="projects">
     <div class="sec-head">
       <span class="eyebrow">// projects</span>
-      <h2 data-i18n="proj.title">Things I've built</h2>
-      <p class="muted" data-i18n="proj.sub">Filter by technology to see where I've used it.</p>
+      <h2>Things I've built</h2>
+      <p class="muted">Filter by technology to see where I've used it.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
     <div class="grid" id="projgrid"></div>
@@ -316,7 +309,7 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <section class="block" id="skills">
     <div class="sec-head">
       <span class="eyebrow">// skills</span>
-      <h2 data-i18n="skills.title">Toolbox</h2>
+      <h2>Toolbox</h2>
     </div>
     <div class="skills" id="skillgrid"></div>
   </section>
@@ -325,13 +318,13 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
     <div class="two">
       <div class="glass">
         <span class="eyebrow">// education</span>
-        <h3 style="margin-top:12px;font-size:1.3rem" data-i18n="edu.deg">BSc in Computer Science</h3>
-        <div class="muted" style="margin-top:4px"><span data-i18n="edu.uni">University of Crete, Heraklion</span> · <span class="mono">2022 – 2026</span></div>
+        <h3 style="margin-top:12px;font-size:1.3rem">BSc in Computer Science</h3>
+        <div class="muted" style="margin-top:4px"><span>University of Crete, Heraklion</span> · <span class="mono">2022 – 2026</span></div>
         <ul class="list" id="courses"></ul>
       </div>
       <div class="glass">
         <span class="eyebrow">// beyond code</span>
-        <h3 style="margin-top:12px;font-size:1.3rem" data-i18n="beyond.title">Beyond the keyboard</h3>
+        <h3 style="margin-top:12px;font-size:1.3rem">Beyond the keyboard</h3>
         <ul class="list" id="beyond"></ul>
       </div>
     </div>
@@ -341,8 +334,8 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
     <div class="glass contact">
       <div>
         <span class="eyebrow">// contact</span>
-        <h2 style="margin-top:12px" data-i18n="contact.title">Let's build something together</h2>
-        <p class="muted" style="max-width:52ch" data-i18n="contact.sub">I'm looking for a junior role in software engineering, backend or AI/data. The fastest way to reach me is email or LinkedIn.</p>
+        <h2 style="margin-top:12px">Let's build something together</h2>
+        <p class="muted" style="max-width:52ch">I'm looking for a junior role in software engineering, backend or AI/data. The fastest way to reach me is email or LinkedIn.</p>
       </div>
       <div class="clinks">
         <button class="clink" type="button" id="copy-mail"><b>Email</b><span id="mail-label">antocharal24@gmail.com</span></button>
@@ -354,139 +347,103 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
 
   <footer>
     <span>© 2026 Antonia Charalampaki</span>
-    <span class="mono" data-i18n="footer">Hand-written HTML, CSS & JavaScript. No framework.</span>
+    <span class="mono">Hand-written HTML, CSS & JavaScript. No framework.</span>
   </footer>
 </main>
 
 <button class="fab" type="button" id="fab" aria-expanded="false" aria-controls="chat" aria-label="Chat with Antonia" title="Chat with Antonia">
   <span class="bub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
-  <span class="lbl" data-i18n="chat.fab">Ask me anything</span>
+  <span class="lbl">Ask me anything</span>
 </button>
 
 <div class="chat" id="chat" role="dialog" aria-label="Chat with Antonia" hidden>
   <header>
     <div class="av">AC</div>
-    <div><strong data-i18n="chat.title">Chat with Antonia</strong><small><i></i><span data-i18n="chat.sub">AI version · based on my CV</span></small></div>
+    <div><strong>Chat with Antonia</strong><small><i></i><span>AI version · based on my CV</span></small></div>
     <button class="x" type="button" id="chat-close" aria-label="Close">✕</button>
   </header>
   <div class="msgs" id="msgs" aria-live="polite"></div>
-  <div class="sugg" id="sugg"></div>
   <form id="chat-form">
     <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Ask me anything…">
     <button class="send" id="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </form>
-  <div class="note" id="chat-note" data-i18n="chat.note">An AI answers on my behalf and can make mistakes. For anything important, email me.</div>
+  <div class="note" id="chat-note">An AI answers on my behalf and can make mistakes. For anything important, email me.</div>
 </div>
 
 <script>
+document.documentElement.lang = "en";
 (() => {
 /* ================= CONTENT ================= */
-const T = {
-  en:{
-    "nav.about":"About","nav.exp":"Experience","nav.projects":"Projects","nav.skills":"Skills","nav.contact":"Contact",
-    "hero.status":"Open to junior roles","hero.loc":"Greece · Remote","hero.ask":"Chat with me","hero.work":"See my work",
-    "hero.pitch":"Computer Science graduate from the University of Crete. I build backend systems, experiment with LLMs and RAG, and like understanding how things work down to the packet and the bytecode.",
-    "stat.1":"customers reached by the notification backend I built","stat.2":"guests at events I helped coordinate","stat.3":"English, alongside native Greek",
-    "about.title":"Engineer by training, curious by default",
-    "about.p1":"I graduated in Computer Science from the University of Crete in July 2026. My foundation covers TypeScript, JavaScript, Java, Python, C/C++ and SQL, plus relational databases, networking and software testing.",
-    "about.p2":"During my internship at Fairlo TechHub I worked on a Node.js notification system serving more than 10,000 customers. I was offered a full-time role and chose to finish my degree first.",
-    "about.p3":"Right now I'm exploring AI and data: building assistant prototypes, working with embeddings, vector search and RAG, and using AI coding tools as part of a disciplined workflow where I review, test and verify what they produce.",
-    "about.p4":"Years of customer-facing work alongside my studies taught me to stay calm under pressure, communicate clearly and own my tasks.",
-    "f.based":"Location","f.basedv":"Greece · Remote","f.degree":"Degree","f.degreev":"BSc Computer Science","f.focus":"Focus","f.focusv":"Backend · AI/Data · GenAI","f.lang":"Languages","f.langv":"Greek, English (C2)","f.looking":"Looking for","f.lookingv":"Junior developer roles",
-    "exp.title":"Where I've worked","proj.title":"Things I've built","proj.sub":"Filter by technology to see where I've used it.","skills.title":"Toolbox",
-    "edu.deg":"BSc in Computer Science","edu.uni":"University of Crete, Heraklion","beyond.title":"Beyond the keyboard",
-    "contact.title":"Let's build something together","contact.sub":"I'm looking for a junior role in software engineering, backend or AI/data. The fastest way to reach me is email or LinkedIn.",
-    "footer":"Hand-written HTML, CSS & JavaScript. No framework.",
-    "chat.fab":"Ask me anything","chat.title":"Chat with Antonia","chat.sub":"AI version · based on my CV","chat.note":"An AI answers on my behalf and can make mistakes. For anything important, email me.",
-    "chat.ph":"Ask me anything…","all":"All","copied":"Copied to clipboard","repo":"View on GitHub","ongoing":"Ongoing","featured":"Featured"
-  },
-  el:{
-    "nav.about":"Σχετικά","nav.exp":"Εμπειρία","nav.projects":"Projects","nav.skills":"Δεξιότητες","nav.contact":"Επικοινωνία",
-    "hero.status":"Διαθέσιμη για junior θέσεις","hero.loc":"Ελλάδα · Remote","hero.ask":"Μίλα μαζί μου","hero.work":"Δες τη δουλειά μου",
-    "hero.pitch":"Απόφοιτη Επιστήμης Υπολογιστών του Πανεπιστημίου Κρήτης. Φτιάχνω backend συστήματα, πειραματίζομαι με LLMs και RAG και μου αρέσει να καταλαβαίνω πώς δουλεύουν τα πράγματα, μέχρι το πακέτο και το bytecode.",
-    "stat.1":"πελάτες εξυπηρετεί το backend ειδοποιήσεων που ανέπτυξα","stat.2":"καλεσμένοι σε εκδηλώσεις που βοήθησα να συντονιστούν","stat.3":"Αγγλικά, με μητρική γλώσσα τα Ελληνικά",
-    "about.title":"Μηχανικός στην εκπαίδευση, περίεργη από τη φύση μου",
-    "about.p1":"Αποφοίτησα από το Τμήμα Επιστήμης Υπολογιστών του Πανεπιστημίου Κρήτης τον Ιούλιο του 2026. Έχω γερές βάσεις σε TypeScript, JavaScript, Java, Python, C/C++ και SQL, καθώς και σε σχεσιακές βάσεις δεδομένων, δίκτυα και software testing.",
-    "about.p2":"Στην πρακτική μου στη Fairlo TechHub δούλεψα σε σύστημα ειδοποιήσεων με Node.js για περισσότερους από 10.000 πελάτες. Μου προτάθηκε θέση πλήρους απασχόλησης και επέλεξα να ολοκληρώσω πρώτα το πτυχίο μου.",
-    "about.p3":"Αυτή την περίοδο εξερευνώ το AI και τα δεδομένα: φτιάχνω πρωτότυπα AI assistants, δουλεύω με embeddings, vector search και RAG, και χρησιμοποιώ AI εργαλεία προγραμματισμού με πειθαρχία, ελέγχοντας και επαληθεύοντας ό,τι παράγουν.",
-    "about.p4":"Τα χρόνια εργασίας με κοινό παράλληλα με τις σπουδές μου με έμαθαν να μένω ψύχραιμη υπό πίεση, να επικοινωνώ καθαρά και να αναλαμβάνω την ευθύνη της δουλειάς μου.",
-    "f.based":"Τοποθεσία","f.basedv":"Ελλάδα · Remote","f.degree":"Πτυχίο","f.degreev":"Επιστήμη Υπολογιστών","f.focus":"Εστίαση","f.focusv":"Backend · AI/Data · GenAI","f.lang":"Γλώσσες","f.langv":"Ελληνικά, Αγγλικά (C2)","f.looking":"Αναζητώ","f.lookingv":"Θέση junior developer",
-    "exp.title":"Επαγγελματική εμπειρία","proj.title":"Τι έχω φτιάξει","proj.sub":"Φίλτραρε ανά τεχνολογία για να δεις πού την έχω χρησιμοποιήσει.","skills.title":"Εργαλειοθήκη",
-    "edu.deg":"Πτυχίο Επιστήμης Υπολογιστών","edu.uni":"Πανεπιστήμιο Κρήτης, Ηράκλειο","beyond.title":"Πέρα από τον κώδικα",
-    "contact.title":"Ας φτιάξουμε κάτι μαζί","contact.sub":"Αναζητώ junior θέση σε software engineering, backend ή AI/data. Ο πιο γρήγορος τρόπος να με βρεις είναι το email ή το LinkedIn.",
-    "footer":"Γραμμένο στο χέρι με HTML, CSS & JavaScript. Χωρίς framework.",
-    "chat.fab":"Ρώτα με ό,τι θες","chat.title":"Μίλα με την Αντωνία","chat.sub":"AI εκδοχή · με βάση το CV μου","chat.note":"Απαντά ένα AI για λογαριασμό μου και μπορεί να κάνει λάθη. Για κάτι σημαντικό, στείλε μου email.",
-    "chat.ph":"Ρώτα με οτιδήποτε…","all":"Όλα","copied":"Αντιγράφηκε","repo":"Δες στο GitHub","ongoing":"Σε εξέλιξη","featured":"Ξεχωρίζει"
-  }
-};
+const ROLES = ["Software Engineer","Backend Developer","AI & Cybersecurity Enthusiast","CTF Player"];
 
-const ROLES = {
-  en:["Software Engineer","Backend Developer","AI & Cybersecurity Enthusiast","CTF Player"],
-  el:["Software Engineer","Backend Developer","Λάτρης του AI & του Cybersecurity","Παίκτρια CTF"]
-};
-
-const TERM = {
-  en:[["whoami","antonia charalampaki · cs graduate @ uoc"],["cat focus.txt","backend · ai/data · generative ai"],["ls stack/","typescript  node.js  java  python  c  sql"],["./status --job","● open to junior roles"]],
-  el:[["whoami","αντωνία χαραλαμπάκη · απόφοιτη cs @ uoc"],["cat focus.txt","backend · ai/data · generative ai"],["ls stack/","typescript  node.js  java  python  c  sql"],["./status --job","● διαθέσιμη για junior θέσεις"]]
-};
+const TERM = [
+  ["whoami","antonia charalampaki · cs graduate @ uoc"],
+  ["cat focus.txt","backend · ai · cybersecurity"],
+  ["ls stack/","typescript  node.js  java  python  c  sql"],
+  ["./status --job","● open to junior roles · remote"]
+];
 
 const JOBS = [
-  { when:"Jun – Sep 2025", whenEl:"Ιούν – Σεπ 2025",
-    title:{en:"Junior Backend Developer (Intern)",el:"Junior Backend Developer (Πρακτική)"}, org:"Fairlo TechHub",
-    bullets:{en:["Built Node.js backend functionality for an internal notification system supporting workflows for 10,000+ customers.","Integrated the backend with an external email service to send automated, personalised messages from predefined templates.","Worked on data flow, reliability, debugging and consistency across backend and notification components."],
-             el:["Ανέπτυξα λειτουργικότητα backend σε Node.js για εσωτερικό σύστημα ειδοποιήσεων που εξυπηρετεί 10.000+ πελάτες.","Ενσωμάτωσα το backend με εξωτερική υπηρεσία email για αυτόματα, εξατομικευμένα μηνύματα από προκαθορισμένα templates.","Δούλεψα σε ροή δεδομένων, αξιοπιστία, debugging και συνέπεια ανάμεσα στο backend και τα components ειδοποιήσεων."]},
-    flag:{en:"Offered a full-time position; chose to complete my degree first",el:"Μου προτάθηκε μόνιμη θέση· επέλεξα να ολοκληρώσω πρώτα το πτυχίο"} },
-  { when:"Summers 2020 – 2025", whenEl:"Καλοκαίρια 2020 – 2025",
-    title:{en:"Customer-facing & seasonal roles",el:"Εποχικές θέσεις με επαφή με κοινό"}, org:{en:"Tourism, events & administration · Heraklion",el:"Τουρισμός, εκδηλώσεις & διοίκηση · Ηράκλειο"},
-    bullets:{en:["Reception, cashier and service at a waterpark handling 1,000+ visitors a day; hostess at events of up to 800+ guests.","Car-rental delivery at Heraklion Airport, freelance event photography and administrative support at a law office.","Worked in parallel with university, building communication, teamwork and multitasking in fast-paced environments."],
-             el:["Υποδοχή, ταμείο και εξυπηρέτηση σε υδάτινο πάρκο με 1.000+ επισκέπτες ημερησίως· hostess σε εκδηλώσεις 800+ ατόμων.","Παράδοση ενοικιαζόμενων αυτοκινήτων στο αεροδρόμιο Ηρακλείου, freelance φωτογραφία εκδηλώσεων και γραμματειακή υποστήριξη σε δικηγορικό γραφείο.","Εργασία παράλληλα με τις σπουδές, με έμφαση σε επικοινωνία, ομαδικότητα και multitasking σε απαιτητικά περιβάλλοντα."]} }
+  { when:"Jun – Sep 2025", title:"Junior Backend Developer (Intern)", org:"Fairlo TechHub",
+    bullets:["Built Node.js backend functionality for an internal notification system supporting workflows for 10,000+ customers.",
+             "Integrated the backend with an external email service to send automated, personalised messages from predefined templates.",
+             "Worked on data flow, reliability, debugging and consistency across backend and notification components."],
+    flag:"Offered a full-time position; chose to complete my degree first" },
+  { when:"Summers 2020 – 2025", title:"Customer-facing & seasonal roles", org:"Tourism, events & administration · Heraklion",
+    bullets:["Reception, cashier and service at a waterpark handling 1,000+ visitors a day; hostess at events of up to 800+ guests.",
+             "Car-rental delivery at Heraklion Airport, freelance event photography and administrative support at a law office.",
+             "Worked in parallel with university, building communication, teamwork and multitasking in fast-paced environments."] }
 ];
 
 const PROJECTS = [
   { name:"Study Quiz Bot", when:"2026", feat:true, repo:"https://github.com/antonia-charalampaki/study-quiz-bot",
     tags:["Python","LLM","Gemini API"],
-    desc:{en:"An AI quiz chatbot that generates practice questions from your own course notes, so studying turns into active recall.",el:"AI chatbot που δημιουργεί ερωτήσεις εξάσκησης από τις δικές σου σημειώσεις, ώστε το διάβασμα να γίνεται ενεργή ανάκληση."} },
-  { name:{en:"AI Assistants & LLM Lab",el:"AI Assistants & LLM Lab"}, when:"ongoing", feat:true,
+    desc:"An AI quiz chatbot that generates practice questions from your own course notes, so studying turns into active recall." },
+  { name:"AI Assistants & LLM Lab", when:"Ongoing", feat:true,
     tags:["Python","LLM","RAG","Embeddings"],
-    desc:{en:"Personal assistant prototypes for exploring prompting, embeddings, vector search and retrieval-augmented generation. AI output gets reviewed, debugged and validated like any other code.",el:"Πρωτότυπα προσωπικών assistants για πειραματισμό με prompting, embeddings, vector search και RAG. Ό,τι παράγει το AI ελέγχεται, διορθώνεται και επαληθεύεται όπως κάθε άλλος κώδικας."} },
-  { name:{en:"Compiler & Virtual Machine",el:"Compiler & Virtual Machine"}, when:"Feb – May 2025",
+    desc:"Personal assistant prototypes for exploring prompting, embeddings, vector search and retrieval-augmented generation. AI output gets reviewed, debugged and validated like any other code." },
+  { name:"Compiler & Virtual Machine", when:"Feb – May 2025",
     tags:["Compilers","Testing","Systems"],
-    desc:{en:"An end-to-end compiler pipeline for a custom language: lexical analysis, parsing, semantic analysis, code generation and execution on a VM, with automated tests and clear error diagnostics.",el:"Πλήρης αλυσίδα μεταγλώττισης για custom γλώσσα: λεκτική & συντακτική ανάλυση, σημασιολογικός έλεγχος, παραγωγή κώδικα και εκτέλεση σε VM, με αυτοματοποιημένα tests και σαφή μηνύματα λάθους."} },
-  { name:{en:"Online Ticket Booking System",el:"Σύστημα Online Κρατήσεων Εισιτηρίων"}, when:"Oct – Dec 2024",
+    desc:"An end-to-end compiler pipeline for a custom language: lexical analysis, parsing, semantic analysis, code generation and execution on a VM, with automated tests and clear error diagnostics." },
+  { name:"Online Ticket Booking System", when:"Oct – Dec 2024",
     tags:["Java","JDBC","SQL","MySQL"],
-    desc:{en:"A full-stack booking platform with a normalised relational schema, indexed SQL queries, sales analytics and careful handling of payment-related data.",el:"Full-stack πλατφόρμα κρατήσεων με κανονικοποιημένο σχεσιακό σχήμα, SQL queries με indexing, αναλυτικά στοιχεία πωλήσεων και προσεκτικό χειρισμό δεδομένων πληρωμών."} },
-  { name:{en:"microTCP: TCP over UDP in C",el:"microTCP: TCP πάνω από UDP σε C"}, when:"Oct – Dec 2023",
+    desc:"A full-stack booking platform with a normalised relational schema, indexed SQL queries, sales analytics and careful handling of payment-related data." },
+  { name:"microTCP: TCP over UDP in C", when:"Oct – Dec 2023",
     tags:["C","Networking","Systems"],
-    desc:{en:"A lightweight TCP-style protocol built on UDP sockets, with retransmission, timeout detection, fast retransmit and sliding-window flow control.",el:"Ελαφρύ πρωτόκολλο τύπου TCP πάνω σε UDP sockets, με επαναμετάδοση, ανίχνευση timeout, fast retransmit και έλεγχο ροής με sliding window."} },
-  { name:{en:"This website + résumé bot",el:"Αυτό το site + résumé bot"}, when:"2026", repo:"https://github.com/antonia-charalampaki",
+    desc:"A lightweight TCP-style protocol built on UDP sockets, with retransmission, timeout detection, fast retransmit and sliding-window flow control." },
+  { name:"This website + résumé bot", when:"2026", repo:"https://github.com/antonia-charalampaki/portfolio",
     tags:["JavaScript","LLM","UI"],
-    desc:{en:"A bilingual portfolio with a canvas network animation and a chatbot grounded in my CV. Try it with the button in the corner.",el:"Δίγλωσσο portfolio με animation δικτύου σε canvas και chatbot που απαντά με βάση το βιογραφικό μου. Δοκίμασέ το από το κουμπί στη γωνία."} }
+    desc:"A portfolio with a canvas network animation and a chatbot grounded in my CV. Try it with the button in the corner." }
 ];
 
 const SKILLS = [
-  { ico:"</>", t:{en:"Languages",el:"Γλώσσες προγραμματισμού"}, items:["TypeScript","JavaScript","Java","Python","C","C++","SQL","RISC-V Assembly"] },
-  { ico:"{ }", t:{en:"Backend & Web",el:"Backend & Web"}, items:["Node.js","REST APIs","JDBC","Angular","HTML","CSS"] },
-  { ico:"▦", t:{en:"Data & Databases",el:"Δεδομένα & Βάσεις"}, items:["MySQL","MariaDB","Relational design","Normalisation","Indexing","SQL analytics"] },
-  { ico:"✦", t:{en:"AI & GenAI",el:"AI & GenAI"}, items:["LLM fundamentals","Prompting","Embeddings","Vector search","RAG","AI-assisted coding"] },
-  { ico:"#", t:{en:"Engineering & Security",el:"Engineering & Security"}, items:["Git","Linux","Testing","Debugging","Code review","TCP/IP","Burp Suite","OWASP Top 10"] },
-  { ico:"◎", t:{en:"People skills",el:"Soft skills"}, items:{en:["Client communication","Teamwork","Adaptability","Time management","Ownership"],el:["Επικοινωνία με πελάτες","Ομαδικότητα","Προσαρμοστικότητα","Διαχείριση χρόνου","Υπευθυνότητα"]} }
+  { ico:"</>", t:"Languages", items:["TypeScript","JavaScript","Java","Python","C","C++","SQL","RISC-V Assembly"] },
+  { ico:"{ }", t:"Backend & Web", items:["Node.js","REST APIs","JDBC","Angular","HTML","CSS"] },
+  { ico:"▦", t:"Data & Databases", items:["MySQL","MariaDB","Relational design","Normalisation","Indexing","SQL analytics"] },
+  { ico:"✦", t:"AI & GenAI", items:["LLM fundamentals","Prompting","Embeddings","Vector search","RAG","AI-assisted coding"] },
+  { ico:"#", t:"Engineering & Security", items:["Git","Linux","Testing","Debugging","Code review","TCP/IP","Burp Suite","OWASP Top 10"] },
+  { ico:"◎", t:"People skills", items:["Client communication","Teamwork","Adaptability","Time management","Ownership"] }
 ];
 
-const COURSES = {en:[["01","Algorithms & Data Structures"],["02","Operating Systems"],["03","Computer Networking"],["04","Compilers"],["05","Files & Databases"],["06","Computer Architecture (RISC-V)"]],
-                 el:[["01","Αλγόριθμοι & Δομές Δεδομένων"],["02","Λειτουργικά Συστήματα"],["03","Δίκτυα Υπολογιστών"],["04","Μεταγλωττιστές"],["05","Αρχεία & Βάσεις Δεδομένων"],["06","Αρχιτεκτονική Υπολογιστών (RISC-V)"]]};
-const BEYOND = {en:[["⚑","<b>CTF team 0xdeadalus</b> (2023 – now): web & binary exploitation, crypto, reverse engineering, forensics; regular PicoCTF practice."],["✈","<b>Erasmus+</b>: three youth exchanges and trainings across Cyprus, Germany, Greece and Slovakia."],["♞","<b>Chess</b>, <b>classical guitar</b> and <b>singing</b>."],["◉","<b>Photography</b>, including freelance work at event venues."],["☆","<b>Astrophysics award</b> and a love of travelling."]],
-              el:[["⚑","<b>Ομάδα CTF 0xdeadalus</b> (2023 – σήμερα): web & binary exploitation, κρυπτογραφία, reverse engineering, forensics· τακτική εξάσκηση στο PicoCTF."],["✈","<b>Erasmus+</b>: τρία προγράμματα ανταλλαγής νέων και εκπαίδευσης σε Κύπρο, Γερμανία, Ελλάδα και Σλοβακία."],["♞","<b>Σκάκι</b>, <b>κλασική κιθάρα</b> και <b>τραγούδι</b>."],["◉","<b>Φωτογραφία</b>, και ως freelance σε χώρους εκδηλώσεων."],["☆","<b>Βραβείο αστροφυσικής</b> και αγάπη για τα ταξίδια."]]};
+const COURSES = [["01","Algorithms & Data Structures"],["02","Operating Systems"],["03","Computer Networking"],["04","Compilers"],["05","Files & Databases"],["06","Computer Architecture (RISC-V)"]];
+const BEYOND = [
+  ["⚑","<b>CTF team 0xdeadalus</b> (2023 – now): web & binary exploitation, crypto, reverse engineering, forensics; regular PicoCTF practice."],
+  ["✈","<b>Erasmus+</b>: three youth exchanges and trainings across Cyprus, Germany, Greece and Slovakia."],
+  ["♞","<b>Chess</b>, <b>classical guitar</b> and <b>singing</b>."],
+  ["◉","<b>Photography</b>, including freelance work at event venues."],
+  ["☆","<b>Astrophysics award</b> and a love of travelling."]
+];
 
 /* ================= KNOWLEDGE BASE FOR THE BOT ================= */
 const KB = `
-NAME: Antonia Charalampaki (Αντωνία Χαραλαμπάκη). Based in Greece and open to remote work.
+NAME: Antonia Charalampaki. Based in Greece and open to remote work.
 HEADLINE: Software Engineer | Backend Developer | AI & Cybersecurity enthusiast. Open to junior roles in software engineering, backend, full-stack, AI or cybersecurity. Plans to continue further studies (e.g. a master's) alongside professional work.
 EDUCATION: BSc in Computer Science, University of Crete, 2022 – July 2026 (graduated). Coursework: Algorithms, Operating Systems, Computer Networking, Compilers, Files & Databases, Assembly (RISC-V).
 EXPERIENCE 1: Junior Backend Developer Intern at Fairlo TechHub, Jun–Sep 2025. Developed Node.js backend functionality for an internal notification system supporting workflows for 10,000+ customers (notifications triggered by code events). Integrated backend logic with an external email service to send automated, personalised emails from predefined templates. Worked on data flows with external services, reliability, debugging and consistency. She was offered a full-time job and declined in order to finish her final year and thesis.
 EXPERIENCE 2: Customer-facing & seasonal roles, summers 2020–2025, in Heraklion, alongside university: receptionist/cashier/waitress at Watercity waterpark (1,000+ customers daily), hostess at large events (up to 800+ guests), car-rental driver at Heraklion Airport (delivery & documentation), freelance event photographer, administrative assistant at a law office, kitchen assistant at an event venue. Built communication, teamwork, time management, multitasking and adaptability.
 PROJECTS: (1) Study Quiz Bot – AI quiz chatbot generating questions from your own course notes (Python, Gemini API), on GitHub. (2) Personal AI assistants & LLM experiments (ongoing) – prompting, LLM workflows, embeddings, vector search, RAG; she reviews, debugs and validates AI output rather than using it uncritically. (3) Compiler & Virtual Machine (Feb–May 2025) – end-to-end pipeline: lexical analysis, parsing, semantic analysis, code generation, VM execution, automated testing and error handling. (4) Full-stack Online Ticket Booking System (Oct–Dec 2024) – Java, JDBC, MariaDB/MySQL; normalised schema, SQL queries, indexing, analytics/reporting, secure handling of payment-related data. (5) Lightweight TCP protocol in C (microTCP, Oct–Dec 2023) – TCP-style protocol over UDP with retransmission, timeouts, fast retransmit and sliding-window flow control. (6) This portfolio website with its résumé chatbot.
 SKILLS: Programming: TypeScript, JavaScript, Java, Python, C, C++, SQL, RISC-V Assembly, some PHP. Backend & web: Node.js, REST APIs, JDBC, HTML, CSS, Angular. Data: MySQL, MariaDB, relational design, normalisation, indexing, SQL analytics. AI: LLM fundamentals, prompt-based workflows, embeddings, vector search, RAG concepts, AI-assisted coding. Engineering & security: Git, Linux, debugging, testing, source-code review, data structures & algorithms, TCP/IP, Burp Suite, OWASP Top 10. Fast typist (70 wpm).
-INTERESTS/FOCUS: Generative AI, applied ML, distributed systems, blockchain application development.
+INTERESTS/FOCUS: Generative AI, cybersecurity, applied ML, distributed systems, blockchain application development.
 EXTRA: University CTF team 0xdeadalus (2023–present): web exploitation, binary exploitation, cryptography, reverse engineering, forensics; regular PicoCTF practice; uses Burp Suite for web app security testing. Erasmus+: three youth exchanges/trainings (Cyprus, Germany, Greece, Slovakia) on diversity, music, politics, sustainability. Hobbies: chess, classical guitar, singing, travelling, photography. Astrophysics award. CPR certification. Driving licences A2, B and skipper (yacht).
 LANGUAGES: Greek (native), English (C2).
 CONTACT: email antocharal24@gmail.com, LinkedIn linkedin.com/in/antonia-charalampaki, GitHub github.com/antonia-charalampaki.
@@ -496,7 +453,7 @@ const RULES = `You are the AI version of Antonia Charalampaki, answering visitor
 Rules:
 - Speak AS Antonia, in the first person ("I studied…", "my internship…"), in a warm, confident and approachable tone.
 - Answer ONLY from the FACTS below. If something isn't covered (salary, exact start date, private life, opinions), say you'd rather discuss that directly and invite them to email or message you on LinkedIn.
-- Reply in the same language as the visitor's latest message (Greek or English). In Greek use feminine forms for yourself (e.g. "είμαι απόφοιτη", "διαθέσιμη").
+- Always reply in English, even if the question is written in another language.
 - Be concise: 2–5 sentences, or a short list when listing things. Plain text, no markdown headers.
 - Never invent numbers, employers, dates or technologies.
 - If someone asks whether they are talking to a real person, say honestly that you are an AI assistant answering on Antonia's behalf from her CV, and that she personally replies at the email below.
@@ -505,27 +462,45 @@ Rules:
 FACTS (about Antonia, i.e. about "me"):
 ${KB}`;
 
-/* Offline fallback answers, used when live AI answers aren't available */
-const LOCAL = [
-  {k:["skill","stack","tech","language","δεξιότ","τεχνολογ","γλώσσ","ξέρ","know"], en:"I work with TypeScript, JavaScript, Java, Python, C/C++ and SQL. On the backend I use Node.js, REST APIs and JDBC, with MySQL/MariaDB for data. I'm also exploring LLMs, embeddings, vector search and RAG, and I practise security with Burp Suite and the OWASP Top 10.", el:"Δουλεύω με TypeScript, JavaScript, Java, Python, C/C++ και SQL. Στο backend χρησιμοποιώ Node.js, REST APIs και JDBC, με MySQL/MariaDB για δεδομένα. Εξερευνώ επίσης LLMs, embeddings, vector search και RAG, και εξασκούμαι στο security με Burp Suite και OWASP Top 10."},
-  {k:["experience","intern","work","job","fairlo","εμπειρ","πρακτικ","δουλ","εργασ"], en:"I was a Junior Backend Developer intern at Fairlo TechHub (Jun–Sep 2025), building Node.js functionality for a notification system serving 10,000+ customers and integrating it with an external email service. I was offered a full-time role and chose to finish my degree first. I also worked customer-facing seasonal jobs every summer from 2020 to 2025.", el:"Έκανα πρακτική ως Junior Backend Developer στη Fairlo TechHub (Ιούν–Σεπ 2025), αναπτύσσοντας σε Node.js σύστημα ειδοποιήσεων για 10.000+ πελάτες με ενσωμάτωση εξωτερικής υπηρεσίας email. Μου προτάθηκε μόνιμη θέση και επέλεξα να ολοκληρώσω πρώτα το πτυχίο μου. Επίσης δούλευα κάθε καλοκαίρι 2020–2025 σε θέσεις με επαφή με κοινό."},
-  {k:["project","built","github","portfolio","έργ","φτιάξ"], en:"A few highlights: Study Quiz Bot (Python + Gemini API, it generates quiz questions from course notes), my LLM/RAG assistant experiments, a full compiler with a virtual machine, a Java/JDBC/MySQL ticket booking system, and microTCP, a TCP-style protocol over UDP in C.", el:"Μερικά ενδεικτικά: το Study Quiz Bot (Python + Gemini API, φτιάχνει ερωτήσεις από σημειώσεις μαθημάτων), τα πειράματά μου με LLM/RAG assistants, ένας πλήρης compiler με virtual machine, ένα σύστημα κρατήσεων εισιτηρίων σε Java/JDBC/MySQL και το microTCP, πρωτόκολλο τύπου TCP πάνω από UDP σε C."},
-  {k:["study","degree","university","educat","σπουδ","πτυχ","πανεπιστ"], en:"I have a BSc in Computer Science from the University of Crete (2022 – July 2026), with coursework in algorithms, operating systems, networking, compilers, databases and RISC-V assembly.", el:"Είμαι απόφοιτη Επιστήμης Υπολογιστών του Πανεπιστημίου Κρήτης (2022 – Ιούλιος 2026), με μαθήματα σε αλγορίθμους, λειτουργικά συστήματα, δίκτυα, μεταγλωττιστές, βάσεις δεδομένων και RISC-V assembly."},
-  {k:["ai","llm","rag","gen","machine","τεχνητ"], en:"AI is what I'm exploring most right now: I build assistant prototypes with prompting, embeddings, vector search and RAG, and I made Study Quiz Bot with the Gemini API. I treat AI output like any other code: reviewed, tested and verified.", el:"Το AI είναι αυτό που εξερευνώ περισσότερο αυτή την περίοδο: φτιάχνω πρωτότυπα assistants με prompting, embeddings, vector search και RAG, και έφτιαξα το Study Quiz Bot με Gemini API. Ό,τι παράγει το AI το αντιμετωπίζω όπως κάθε κώδικα: με έλεγχο, testing και επαλήθευση."},
-  {k:["ctf","security","cyber","hack","ασφάλ","burp","owasp"], en:"I've been on the University of Crete CTF team 0xdeadalus since 2023, working on web and binary exploitation, cryptography, reverse engineering and forensics, and I practise regularly on PicoCTF.", el:"Είμαι μέλος της ομάδας CTF 0xdeadalus του Πανεπιστημίου Κρήτης από το 2023, με web & binary exploitation, κρυπτογραφία, reverse engineering και forensics, και εξασκούμαι τακτικά στο PicoCTF."},
-  {k:["contact","email","reach","hire","linkedin","επικοιν","mail","βρω"], en:"You can reach me at antocharal24@gmail.com or on LinkedIn (linkedin.com/in/antonia-charalampaki). My code is at github.com/antonia-charalampaki.", el:"Μπορείς να μου στείλεις στο antocharal24@gmail.com ή στο LinkedIn (linkedin.com/in/antonia-charalampaki). Ο κώδικάς μου είναι στο github.com/antonia-charalampaki."},
-  {k:["available","looking","role","position","remote","διαθέσ","θέση","ψάχν","αναζητ"], en:"Yes, I'm open to junior roles in software engineering, backend, full-stack, AI or security. I'm based in Greece and open to remote work. For details like start date, email me at antocharal24@gmail.com.", el:"Ναι, αναζητώ junior θέση σε software engineering, backend, full-stack, AI ή security. Βρίσκομαι στην Ελλάδα και είμαι ανοιχτή σε remote εργασία. Για λεπτομέρειες όπως ημερομηνία έναρξης, στείλε μου στο antocharal24@gmail.com."},
-  {k:["hobb","interest","free time","χόμπι","ενδιαφ","ελεύθερ"], en:"Outside code I play chess and classical guitar, sing, travel and take photos. I've taken part in three Erasmus+ programmes and I received an astrophysics award.", el:"Εκτός κώδικα παίζω σκάκι και κλασική κιθάρα, τραγουδώ, ταξιδεύω και φωτογραφίζω. Έχω συμμετάσχει σε τρία προγράμματα Erasmus+ και έχω βραβευτεί στην αστροφυσική."}
-];
-const SUGG = {en:["What's your tech stack?","Tell me about your internship","Which projects have you built?","Are you open to new roles?"],
-              el:["Ποιες τεχνολογίες ξέρεις;","Πες μου για την πρακτική σου","Ποια projects έχεις φτιάξει;","Αναζητάς δουλειά;"]};
-const GREET = {en:"Hi, I'm Antonia! Well, the AI version of me, based on my CV. Ask me about my skills, experience, projects or how to reach me.",
-               el:"Γεια, είμαι η Αντωνία! Η AI εκδοχή μου, για την ακρίβεια, με βάση το βιογραφικό μου. Ρώτα με για τις δεξιότητες, την εμπειρία, τα projects μου ή πώς να επικοινωνήσεις μαζί μου."};
+/* Chat topics: each one is a button with a curated answer and the follow-up options to offer next */
+const TOPICS = {
+  about:       { label:"About me", k:["about","who are you","yourself","introduce","background"],
+                 a:"I'm a Computer Science graduate from the University of Crete (July 2026). I build backend systems, explore AI and LLMs, and I'm drawn to cybersecurity through CTF competitions. I'm looking for my first full-time role as a junior engineer.",
+                 next:["skills","experience","projects","availability"] },
+  skills:      { label:"Tech stack", k:["skill","stack","tech","language","know","tools","framework"],
+                 a:"I work with TypeScript, JavaScript, Java, Python, C/C++ and SQL. On the backend I use Node.js, REST APIs and JDBC, with MySQL/MariaDB for data. I'm also exploring LLMs, embeddings, vector search and RAG, and I practise security with Burp Suite and the OWASP Top 10.",
+                 next:["projects","ai","security","experience"] },
+  experience:  { label:"Experience", k:["experience","intern","work","job","fairlo","employ"],
+                 a:"I was a Junior Backend Developer intern at Fairlo TechHub (Jun–Sep 2025), building Node.js functionality for a notification system serving 10,000+ customers and integrating it with an external email service. I was offered a full-time role and chose to finish my degree first. I also worked customer-facing seasonal jobs every summer from 2020 to 2025.",
+                 next:["skills","projects","availability","contact"] },
+  projects:    { label:"Projects", k:["project","built","github","portfolio","made","build"],
+                 a:"A few highlights: Study Quiz Bot (Python + Gemini API, it generates quiz questions from course notes), my LLM/RAG assistant experiments, a full compiler with a virtual machine, a Java/JDBC/MySQL ticket booking system, and microTCP, a TCP-style protocol over UDP in C.",
+                 next:["ai","skills","experience","contact"] },
+  ai:          { label:"AI work", k:["ai","llm","rag","gen","machine","gpt","gemini","model"],
+                 a:"AI is what I'm exploring most right now: I build assistant prototypes with prompting, embeddings, vector search and RAG, and I made Study Quiz Bot with the Gemini API. I treat AI output like any other code: reviewed, tested and verified.",
+                 next:["projects","security","availability","contact"] },
+  security:    { label:"Cybersecurity & CTF", k:["ctf","security","cyber","hack","burp","owasp","pentest"],
+                 a:"I've been on the University of Crete CTF team 0xdeadalus since 2023, working on web and binary exploitation, cryptography, reverse engineering and forensics. I practise regularly on PicoCTF and use Burp Suite for web application testing.",
+                 next:["skills","ai","availability","contact"] },
+  education:   { label:"Education", k:["study","studies","degree","university","educat","school","course"],
+                 a:"I have a BSc in Computer Science from the University of Crete (2022 – July 2026), with coursework in algorithms, operating systems, networking, compilers, databases and RISC-V assembly. I plan to keep studying alongside work, possibly with a master's.",
+                 next:["projects","experience","skills","contact"] },
+  availability:{ label:"Availability", k:["available","looking","role","position","remote","hire","hiring","open to","relocat","start"],
+                 a:"Yes, I'm open to junior roles in software engineering, backend, full-stack, AI or cybersecurity. I'm based in Greece and open to remote work. For details like a start date, email me at antocharal24@gmail.com.",
+                 next:["experience","skills","contact","about"] },
+  beyond:      { label:"Beyond code", k:["hobb","interest","free time","fun","outside","erasmus","chess","guitar"],
+                 a:"Outside code I play chess and classical guitar, sing, travel and take photos. I've taken part in three Erasmus+ programmes and I received an astrophysics award.",
+                 next:["about","security","contact"] },
+  contact:     { label:"Contact", k:["contact","email","reach","linkedin","mail","phone","talk"],
+                 a:"You can reach me at antocharal24@gmail.com or on LinkedIn (linkedin.com/in/antonia-charalampaki). My code is at github.com/antonia-charalampaki. I usually reply within a day or two.",
+                 next:["availability","projects","about"] }
+};
+const START = ["about","skills","experience","projects","availability","contact"];
+const GREET = "Hi, I'm Antonia! Well, the AI version of me, based on my CV. Pick a topic below or type your own question.";
+const FALLBACK = "That's something I'd rather answer personally. Pick one of the topics below, or email me at antocharal24@gmail.com.";
+const NO_HINT = ["contact"]; // options always available at the end of each list
 
 /* ================= RENDER ================= */
-let lang = "en";
-try { const s = localStorage.getItem("ac-lang"); if (s === "el" || s === "en") lang = s; else if ((navigator.language||"").startsWith("el")) lang = "el"; } catch(e) { if ((navigator.language||"").startsWith("el")) lang = "el"; }
-const L = v => (v && typeof v === "object" && !Array.isArray(v)) ? v[lang] : v;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let activeTag = null;
@@ -533,53 +508,40 @@ let activeTag = null;
 function renderJobs(){
   $("#jobs").innerHTML = JOBS.map(j => `
     <article class="glass job">
-      <header><h3>${esc(L(j.title))}</h3><span class="when">${lang==="el"?j.whenEl:j.when}</span></header>
-      <div class="org">${esc(L(j.org))}</div>
-      <ul>${L(j.bullets).map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
-      ${j.flag?`<span class="flag">★ ${esc(L(j.flag))}</span>`:""}
+      <header><h3>${esc(j.title)}</h3><span class="when">${esc(j.when)}</span></header>
+      <div class="org">${esc(j.org)}</div>
+      <ul>${j.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>
+      ${j.flag?`<span class="flag">★ ${esc(j.flag)}</span>`:""}
     </article>`).join("");
 }
 function renderProjects(){
   const tags = [...new Set(PROJECTS.flatMap(p=>p.tags))];
-  $("#filters").innerHTML = [`<button class="chip" type="button" data-tag="" aria-pressed="${!activeTag}">${T[lang].all}</button>`]
+  $("#filters").innerHTML = [`<button class="chip" type="button" data-tag="" aria-pressed="${!activeTag}">All</button>`]
     .concat(tags.map(t=>`<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${activeTag===t}">${esc(t)}</button>`)).join("");
   $("#projgrid").innerHTML = PROJECTS.map(p => {
-    const when = p.when==="ongoing" ? T[lang].ongoing : p.when;
     const dim = activeTag && !p.tags.includes(activeTag);
     return `<article class="glass card${dim?" dim":""}">
-      <div class="kind"><span>${esc(when)}</span>${p.feat?`<span class="feat">✦ ${T[lang].featured}</span>`:""}</div>
-      <h3>${esc(L(p.name))}</h3>
-      <p>${esc(L(p.desc))}</p>
-      ${p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">${T[lang].repo} ↗</a>`:""}
+      <div class="kind"><span>${esc(p.when)}</span>${p.feat?`<span class="feat">✦ Featured</span>`:""}</div>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      ${p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">View on GitHub ↗</a>`:""}
       <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
     </article>`;
   }).join("");
+  hookCards();
 }
 function renderSkills(){
   $("#skillgrid").innerHTML = SKILLS.map(s=>`
-    <div class="glass skill"><h3><span class="ico">${esc(s.ico)}</span>${esc(L(s.t))}</h3>
-    <div class="tags">${L(s.items).map(i=>`<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+    <div class="glass skill"><h3><span class="ico">${esc(s.ico)}</span>${esc(s.t)}</h3>
+    <div class="tags">${s.items.map(i=>`<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
 }
 function renderLists(){
-  $("#courses").innerHTML = COURSES[lang].map(([k,v])=>`<li><span class="k">${k}</span><span>${esc(v)}</span></li>`).join("");
-  $("#beyond").innerHTML = BEYOND[lang].map(([k,v])=>`<li><span class="k">${k}</span><span>${v}</span></li>`).join("");
+  $("#courses").innerHTML = COURSES.map(([k,v])=>`<li><span class="k">${k}</span><span>${esc(v)}</span></li>`).join("");
+  $("#beyond").innerHTML = BEYOND.map(([k,v])=>`<li><span class="k">${k}</span><span>${v}</span></li>`).join("");
 }
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(el => { const v = T[lang][el.dataset.i18n]; if (v) el.textContent = v; });
-  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
-  $("#chat-input").placeholder = T[lang]["chat.ph"];
-  renderJobs(); renderProjects(); renderSkills(); renderLists(); renderSugg();
-  startTerm(); roleIdx = 0; startRoles();
-  hookCards();
-}
-document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
-  lang = b.dataset.lang; try{localStorage.setItem("ac-lang",lang)}catch(e){}
-  applyLang();
-}));
 $("#filters").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if(!c) return;
-  activeTag = c.dataset.tag || null; renderProjects(); hookCards();
+  activeTag = c.dataset.tag || null; renderProjects();
 });
 function hookCards(){
   document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
@@ -590,40 +552,35 @@ function hookCards(){
 
 /* typewriter role + terminal */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let roleIdx = 0, roleTimer;
 function startRoles(){
-  clearTimeout(roleTimer);
-  const el = $("#role"), list = ROLES[lang];
-  if (reduce){ el.textContent = list[0]; return; }
-  let i = 0, del = false, word = list[roleIdx % list.length];
+  const el = $("#role");
+  if (reduce){ el.textContent = ROLES[0]; return; }
+  let idx = 0, i = 0, del = false, word = ROLES[0];
   el.textContent = "";
   const tick = () => {
-    if (!del){ i++; el.textContent = word.slice(0,i); if (i===word.length){ del=true; roleTimer=setTimeout(tick,1800); return; } }
-    else { i--; el.textContent = word.slice(0,i); if (i===0){ del=false; roleIdx++; word = list[roleIdx % list.length]; } }
-    roleTimer = setTimeout(tick, del?35:70);
+    if (!del){ i++; el.textContent = word.slice(0,i); if (i===word.length){ del=true; setTimeout(tick,1800); return; } }
+    else { i--; el.textContent = word.slice(0,i); if (i===0){ del=false; idx++; word = ROLES[idx % ROLES.length]; } }
+    setTimeout(tick, del?35:70);
   };
   tick();
 }
-let termTimer;
 function startTerm(){
-  clearTimeout(termTimer);
-  const pre = $("#term"), lines = TERM[lang];
-  const full = lines.map(([c,o]) => `<span class="p">➜</span> <span class="c">~</span> ${esc(c)}\n<span class="${o.startsWith("●")?"ok":"o"}">${esc(o)}</span>\n`).join("\n");
-  if (reduce){ pre.innerHTML = full; return; }
+  const pre = $("#term");
+  const line = ([c,o]) => `<span class="p">➜</span> <span class="c">~</span> ${esc(c)}\n<span class="${o.startsWith("●")?"ok":"o"}">${esc(o)}</span>\n`;
+  pre.innerHTML = TERM.map(line).join("\n"); // complete at rest first
+  if (reduce) return;
   let li = 0, ci = 0, out = "";
   const step = () => {
-    if (li >= lines.length){ pre.innerHTML = out + `<span class="p">➜</span> <span class="c">~</span> <span class="cursor" style="display:inline-block;width:.6ch;background:var(--amber);animation:blink 1s steps(1) infinite">&nbsp;</span>`; return; }
-    const [c,o] = lines[li];
+    if (li >= TERM.length){ pre.innerHTML = out + `<span class="p">➜</span> <span class="c">~</span> <span class="cursor" style="display:inline-block;width:.6ch;background:var(--amber);animation:blink 1s steps(1) infinite">&nbsp;</span>`; return; }
+    const [c] = TERM[li];
     if (ci <= c.length){
       pre.innerHTML = out + `<span class="p">➜</span> <span class="c">~</span> ${esc(c.slice(0,ci))}`; ci++;
-      termTimer = setTimeout(step, 38);
+      setTimeout(step, 38);
     } else {
-      out += `<span class="p">➜</span> <span class="c">~</span> ${esc(c)}\n<span class="${o.startsWith("●")?"ok":"o"}">${esc(o)}</span>\n\n`;
-      li++; ci = 0; pre.innerHTML = out; termTimer = setTimeout(step, 420);
+      out += line(TERM[li]) + "\n"; li++; ci = 0; pre.innerHTML = out; setTimeout(step, 420);
     }
   };
-  pre.innerHTML = full; // complete at rest first
-  termTimer = setTimeout(()=>{ pre.innerHTML=""; step(); }, 600);
+  setTimeout(()=>{ pre.innerHTML=""; step(); }, 600);
 }
 
 /* reveal on scroll: only for things below the fold at load */
@@ -641,8 +598,7 @@ function setupCounters(){
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; io.unobserve(e.target);
     const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix||"", t0 = performance.now();
-    const fmt = n => n.toLocaleString(lang==="el"?"el-GR":"en-US");
-    const f = t => { const p = Math.min(1,(t-t0)/1400), v = Math.round(end*(1-Math.pow(1-p,3))); el.textContent = fmt(v)+suf; if(p<1) requestAnimationFrame(f); };
+    const f = t => { const p = Math.min(1,(t-t0)/1400), v = Math.round(end*(1-Math.pow(1-p,3))); el.textContent = v.toLocaleString("en-US")+suf; if(p<1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   }), {threshold:.6});
   document.querySelectorAll("[data-count]").forEach(el => io.observe(el));
@@ -701,7 +657,7 @@ function setupCanvas(){
 /* copy email */
 $("#copy-mail").addEventListener("click", async () => {
   const lbl = $("#mail-label"), addr = "antocharal24@gmail.com";
-  try { await navigator.clipboard.writeText(addr); lbl.textContent = "✓ " + T[lang].copied; setTimeout(()=>lbl.textContent=addr,1800); }
+  try { await navigator.clipboard.writeText(addr); lbl.textContent = "✓ Copied to clipboard"; setTimeout(()=>lbl.textContent=addr,1800); }
   catch(e){ const r = document.createRange(); r.selectNodeContents(lbl); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
 
@@ -710,12 +666,36 @@ const chat = $("#chat"), msgs = $("#msgs"), input = $("#chat-input"), sendBtn = 
 let turns = [], busy = false, samplePromise = null, aiOff = false, apiOff = false, greeted = false;
 function getSample(){ if (!samplePromise) samplePromise = (window.claude?.use ? window.claude.use("sample") : Promise.resolve(null)).catch(()=>null); return samplePromise; }
 getSample();
+
 function addMsg(who, text){ const d = document.createElement("div"); d.className = "m " + who; d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; }
-function renderSugg(){ $("#sugg").innerHTML = SUGG[lang].map(s=>`<button type="button">${esc(s)}</button>`).join(""); }
-$("#sugg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
+
+/* Show a row of option buttons under the latest answer; older rows are removed so only the current choices are clickable */
+function showOptions(ids){
+  msgs.querySelectorAll(".opts").forEach(o => o.remove());
+  const list = [...new Set(ids.concat(NO_HINT))].filter(id => TOPICS[id]);
+  const row = document.createElement("div");
+  row.className = "opts"; row.setAttribute("role","group"); row.setAttribute("aria-label","Suggested questions");
+  row.innerHTML = list.map(id => `<button type="button" data-topic="${id}">${esc(TOPICS[id].label)}</button>`).join("");
+  msgs.appendChild(row); msgs.scrollTop = msgs.scrollHeight;
+}
+msgs.addEventListener("click", e => {
+  const b = e.target.closest(".opts button"); if (!b || busy) return;
+  pickTopic(b.dataset.topic);
+});
+
+function pickTopic(id){
+  const t = TOPICS[id]; if (!t) return;
+  msgs.querySelectorAll(".opts").forEach(o => o.remove());
+  addMsg("me", t.label);
+  turns.push({role:"user", content:t.label}, {role:"assistant", content:t.a});
+  busy = true;
+  const bubble = addMsg("bot think", ""); bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  setTimeout(() => { bubble.className = "m bot"; bubble.textContent = t.a; showOptions(t.next); busy = false; }, reduce ? 0 : 420);
+}
+
 function openChat(){
   chat.hidden = false; fab.setAttribute("aria-expanded","true");
-  if (!greeted){ addMsg("bot", GREET[lang]); greeted = true; }
+  if (!greeted){ addMsg("bot", GREET); showOptions(START); greeted = true; }
   setTimeout(()=>input.focus(), 50);
 }
 function closeChat(){ chat.hidden = true; fab.setAttribute("aria-expanded","false"); fab.focus(); }
@@ -731,22 +711,29 @@ document.addEventListener("pointerdown", e => {
 });
 $("#chat-form").addEventListener("submit", e => { e.preventDefault(); const q = input.value.trim(); if (q) ask(q); });
 
-function isGreek(s){ return /[Ͱ-Ͽἀ-῿]/.test(s); }
-function localAnswer(q){
-  const low = q.toLowerCase(), gr = isGreek(q) || lang === "el";
+/* Best matching topic for a typed question (used for offline answers and to choose the next options) */
+function matchTopic(q){
+  const low = q.toLowerCase();
   let best = null, score = 0;
-  for (const r of LOCAL){ const s = r.k.filter(k => low.includes(k)).length; if (s > score){ score = s; best = r; } }
-  if (best) return gr ? best.el : best.en;
-  return gr ? "Αυτό θα προτιμούσα να το συζητήσουμε προσωπικά. Μπορείς να με ρωτήσεις για δεξιότητες, εμπειρία, projects ή σπουδές, ή να μου στείλεις στο antocharal24@gmail.com."
-            : "That's something I'd rather answer personally. You can ask me about my skills, experience, projects or studies, or email me at antocharal24@gmail.com.";
+  for (const [id, t] of Object.entries(TOPICS)){
+    const s = t.k.filter(k => new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(low)).length;
+    if (s > score){ score = s; best = id; }
+  }
+  return best;
 }
+const nextFor = q => { const id = matchTopic(q); return id ? TOPICS[id].next : START; };
+
 async function ask(q){
   if (busy) return;
-  input.value = ""; $("#sugg").hidden = true; addMsg("me", q); busy = true; sendBtn.disabled = true;
+  input.value = ""; msgs.querySelectorAll(".opts").forEach(o => o.remove());
+  addMsg("me", q); busy = true; sendBtn.disabled = true;
   const bubble = addMsg("bot think", ""); bubble.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+  const done = text => { bubble.className = "m bot"; bubble.textContent = text; showOptions(nextFor(q)); busy = false; sendBtn.disabled = false; };
+  const offline = () => { const id = matchTopic(q); return id ? TOPICS[id].a : FALLBACK; };
+
   const sample = aiOff ? null : await getSample();
   if (!sample){
-    /* Self-hosted: ask our own /api/chat (Vercel function). If it isn't there, use the offline answers. */
+    /* Self-hosted: ask our own /api/chat (Vercel function). If it isn't there, use the curated answers. */
     let answer = null;
     if (!apiOff){
       const hist = turns.concat({role:"user", content:q}).slice(-10);
@@ -756,32 +743,30 @@ async function ask(q){
         else if (r.status === 404 || r.status === 405) apiOff = true;
       } catch(e){ apiOff = true; }
     }
-    if (!answer){ await new Promise(r=>setTimeout(r,350)); answer = localAnswer(q); }
-    bubble.className = "m bot"; bubble.textContent = answer; msgs.scrollTop = msgs.scrollHeight; busy=false; sendBtn.disabled=false;
+    if (!answer){ await new Promise(r=>setTimeout(r,350)); answer = offline(); }
+    done(answer);
     return;
   }
   turns.push({role:"user", content:q});
   if (turns.length > 12) turns = turns.slice(-12);
-  if (turns[0].role !== "user") turns.shift();
+  while (turns.length && turns[0].role !== "user") turns.shift();
   try {
     const { text } = await sample([{role:"user", content:RULES}, ...turns], {
       cache:false, modelTier:"quick",
       onText: ({text}) => { bubble.className = "m bot"; bubble.textContent = text; msgs.scrollTop = msgs.scrollHeight; }
     });
-    bubble.className = "m bot"; bubble.textContent = text;
     turns.push({role:"assistant", content:text});
+    done(text);
   } catch(e){
     turns.pop();
     if (["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e?.code)) aiOff = true;
-    bubble.className = "m bot";
-    bubble.textContent = (e?.text && e.code !== "refused") ? e.text : localAnswer(q);
-  } finally {
-    busy = false; sendBtn.disabled = false; msgs.scrollTop = msgs.scrollHeight;
+    done((e?.text && e.code !== "refused") ? e.text : offline());
   }
 }
 
 /* boot */
-applyLang();
+renderJobs(); renderProjects(); renderSkills(); renderLists();
+startTerm(); startRoles();
 setupCanvas();
 requestAnimationFrame(() => { setupReveal(); setupCounters(); });
 })();
