@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Antonia Charalampaki: Computer Science graduate, backend developer, AI & cybersecurity enthusiast based in Greece, open to remote work.">
+<meta name="description" content="Antonia Charalampaki: Computer Science graduate building AI agents (LangGraph, MCP, RAG, evaluations) and backend systems. Based in Greece, open to remote work or Athens.">
 <meta property="og:title" content="Antonia Charalampaki">
-<meta property="og:description" content="Software engineering · Backend · AI & Cybersecurity. Ask my résumé chatbot anything.">
+<meta property="og:description" content="AI agents · Backend · Security. Ask my résumé chatbot anything.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22%3E%3Cstop offset=%220%22 stop-color=%22%234d85ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%2322d3ee%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url(%23g)%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial%22 font-weight=%22900%22 font-size=%2226%22 text-anchor=%22middle%22 fill=%22%23051029%22%3EAC%3C/text%3E%3C/svg%3E">
 <title>Antonia Charalampaki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
 :root{
   --bg:#060c1b; --bg-2:#0c1530; --surface:rgba(255,255,255,.045); --surface-2:rgba(255,255,255,.08);
   --line:rgba(255,255,255,.10); --fg:#eef1f8; --muted:#98a2b9;
-  --coral:#4d85ff; --amber:#22d3ee; --teal:#6ee7d8; --on-accent:#051029;
+  --coral:#4d85ff; --amber:#22d3ee; --teal:#6ee7d8; --violet:#a78bfa; --on-accent:#051029;
   --glow:rgba(77,133,255,.24);
   --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
   --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -27,11 +27,11 @@
 @media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
   --bg:#edf3fb; --bg-2:#ffffff; --surface:rgba(255,255,255,.72); --surface-2:rgba(255,255,255,.95);
   --line:rgba(13,18,36,.11); --fg:#0d1224; --muted:#56607a;
-  --coral:#1f5eff; --amber:#0891b2; --teal:#0f766e; --on-accent:#ffffff; --glow:rgba(31,94,255,.16); color-scheme:light }}
+  --coral:#1f5eff; --amber:#0891b2; --teal:#0f766e; --violet:#7c3aed; --on-accent:#ffffff; --glow:rgba(31,94,255,.16); color-scheme:light }}
 :root[data-theme="light"]{
   --bg:#edf3fb; --bg-2:#ffffff; --surface:rgba(255,255,255,.72); --surface-2:rgba(255,255,255,.95);
   --line:rgba(13,18,36,.11); --fg:#0d1224; --muted:#56607a;
-  --coral:#1f5eff; --amber:#0891b2; --teal:#0f766e; --on-accent:#ffffff; --glow:rgba(31,94,255,.16); color-scheme:light }
+  --coral:#1f5eff; --amber:#0891b2; --teal:#0f766e; --violet:#7c3aed; --on-accent:#ffffff; --glow:rgba(31,94,255,.16); color-scheme:light }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -41,7 +41,7 @@ body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--f-body);margin:0;
 .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
-.grad{background:linear-gradient(100deg,var(--coral),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad{background:linear-gradient(100deg,var(--coral),var(--violet) 55%,var(--amber));background-size:200% 100%;animation:shimmer 8s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text;color:transparent}
 .mono{font-family:var(--f-mono)}
 h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0}
 h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em}
@@ -85,7 +85,7 @@ nav.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 .term-bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
 .term-bar i:nth-child(1){background:var(--coral)}.term-bar i:nth-child(2){background:var(--amber)}.term-bar i:nth-child(3){background:var(--teal)}
 .term-bar span{margin-left:8px;font:500 .75rem var(--f-mono);color:var(--muted)}
-.term pre{margin:0;padding:18px 18px 22px;font:400 .84rem/1.75 var(--f-mono);white-space:pre-wrap;word-break:break-word;min-height:250px}
+.term pre{margin:0;padding:18px 18px 22px;font:400 .82rem/1.85 var(--f-mono);white-space:pre-wrap;word-break:break-word;min-height:330px}
 .term .p{color:var(--teal)}.term .c{color:var(--amber)}.term .o{color:var(--muted)}.term .ok{color:var(--teal)}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line);margin-bottom:clamp(56px,9vw,110px)}
@@ -94,6 +94,33 @@ nav.top .wrap{display:flex;align-items:center;gap:16px;padding-block:12px}
 .stats span{font-size:.88rem;color:var(--muted)}
 @media (max-width:860px){.hero{grid-template-columns:1fr}.term{transform:none}}
 @media (max-width:560px){.stats{grid-template-columns:1fr}}
+
+@keyframes shimmer{to{background-position:100% 0}}
+/* agent-run terminal */
+.term .k{display:inline-block;min-width:7.5ch;font-weight:500}
+.term .k.plan{color:var(--violet)}.term .k.tool{color:var(--amber)}.term .k.check{color:var(--teal)}
+.term .k.wait{color:var(--coral)}.term .k.done{color:var(--teal)}.term .k.task{color:var(--fg)}
+.term .v{color:var(--muted)}.term .v.hi{color:var(--fg)}
+.term .spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.term-bar .live{margin-left:auto;font:500 .7rem var(--f-mono);color:var(--teal);display:flex;gap:6px;align-items:center}
+.term-bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);animation:ping 2s infinite}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;font:600 .72rem/1 var(--f-mono);padding:6px 9px;border-radius:999px;color:var(--violet);border:1px solid color-mix(in srgb,var(--violet) 40%,var(--line));background:color-mix(in srgb,var(--violet) 10%,transparent)}
+/* how I build agents */
+.pipe{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pipe::before{content:"";position:absolute;left:4%;right:4%;top:38px;height:2px;background:linear-gradient(90deg,var(--coral),var(--violet),var(--amber),var(--teal));opacity:.5}
+.pipe::after{content:"";position:absolute;top:34px;left:4%;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);animation:flow 5s linear infinite}
+@keyframes flow{from{left:4%}to{left:calc(96% - 10px)}}
+.stage{position:relative;padding:18px;text-align:left;z-index:1}
+.stage .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:700 1rem var(--f-mono);color:var(--on-accent);background:linear-gradient(135deg,var(--coral),var(--violet));box-shadow:0 8px 24px var(--glow);margin-bottom:14px}
+.stage:nth-child(3) .n{background:linear-gradient(135deg,var(--violet),var(--amber))}
+.stage:nth-child(4) .n{background:linear-gradient(135deg,var(--amber),var(--teal))}
+.stage:nth-child(5) .n{background:linear-gradient(135deg,var(--teal),var(--coral))}
+.stage h3{font-size:.98rem;margin-bottom:6px}
+.stage p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+.stage .ex{display:block;margin-top:10px;font:500 .72rem/1.4 var(--f-mono);color:var(--teal)}
+@media (max-width:980px){.pipe{grid-template-columns:1fr 1fr}.pipe::before,.pipe::after{display:none}}
+@media (max-width:560px){.pipe{grid-template-columns:1fr}}
 
 /* sections */
 section.block{padding-block:clamp(40px,7vw,80px)}
@@ -228,6 +255,8 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
     <a class="logo" href="#top"><b>AC</b><span>antonia.dev</span></a>
     <div class="links">
       <a href="#about">About</a>
+      <a href="#academy">AI Academy</a>
+      <a href="#approach">Approach</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
@@ -240,12 +269,13 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
   <header class="hero">
     <div>
       <div class="coords">
-        <span class="pill"><span class="dot"></span><span>Open to junior roles</span></span>
-        <span class="pill">Greece · Remote</span>
+        <span class="pill"><span class="dot"></span><span>Open to junior AI &amp; software roles</span></span>
+        <span class="pill">Greece · Remote or Athens</span>
+        <span class="ai-badge">✦ AI agents</span>
       </div>
       <h1><span>Antonia</span><span class="grad">Charalampaki</span></h1>
       <div class="role" aria-live="polite"><span id="role">Software Engineer</span><span class="cursor">&nbsp;</span></div>
-      <p class="pitch">Computer Science graduate from the University of Crete. I build backend systems, experiment with LLMs and RAG, and like understanding how things work down to the packet and the bytecode.</p>
+      <p class="pitch">Computer Science graduate from the University of Crete. I build AI agents that finish real tasks and hand back results you can verify: tool calling, retrieval, human approval, evaluations and crash-safe execution. Fresh from the PwC × Code.Hub AI Academy.</p>
       <div class="ctas">
         <button class="btn primary" type="button" id="cta-chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
@@ -254,16 +284,16 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
         <a class="btn" href="#projects"><span>See my work</span> →</a>
       </div>
     </div>
-    <div class="term" aria-label="Terminal summary">
-      <div class="term-bar"><i></i><i></i><i></i><span>antonia@uoc: ~</span></div>
+    <div class="term" aria-label="An AI agent run that checks my profile and waits for human approval">
+      <div class="term-bar"><i></i><i></i><i></i><span>agent-run · antonia.dev</span><span class="live">live</span></div>
       <pre id="term"></pre>
     </div>
   </header>
 
   <div class="stats">
     <div><strong class="grad" data-count="10000" data-suffix="+">10,000+</strong><span>customers reached by the notification backend I built</span></div>
-    <div><strong class="grad" data-count="800" data-suffix="+">800+</strong><span>guests at events I helped coordinate</span></div>
-    <div><strong class="grad">C2</strong><span>English, alongside native Greek</span></div>
+    <div><strong class="grad" data-count="1700" data-suffix="+">1,700+</strong><span>automated tests in our AI Academy capstone, SupplyGuard AI</span></div>
+    <div><strong class="grad" data-count="105">105</strong><span>evaluation scenarios: we measure agents, not demos</span></div>
   </div>
 
   <section class="block" id="about">
@@ -275,16 +305,53 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
       <div>
         <p>I graduated in Computer Science from the University of Crete in July 2026. My foundation covers TypeScript, JavaScript, Java, Python, C/C++ and SQL, plus relational databases, networking and software testing.</p>
         <p>During my internship at Fairlo TechHub I worked on a Node.js notification system serving more than 10,000 customers. I was offered a full-time role and chose to finish my degree first.</p>
-        <p>Right now I'm exploring AI and data: building assistant prototypes, working with embeddings, vector search and RAG, and using AI coding tools as part of a disciplined workflow where I review, test and verify what they produce.</p>
+        <p>Since autumn 2026 I've focused on AI agents. At the PwC × Code.Hub AI Academy I built two agents in a team of five and owned the platform: Docker, databases, MCP servers and the checks that keep an agent from acting without approval. I use Claude Code and Codex every day, inside a disciplined workflow where I review, test and verify what they produce.</p>
         <p>Years of customer-facing work alongside my studies taught me to stay calm under pressure, communicate clearly and own my tasks.</p>
       </div>
       <dl class="glass facts">
-        <div><dt>Location</dt><dd>Greece · Remote</dd></div>
+        <div><dt>Location</dt><dd>Greece · Remote or Athens</dd></div>
         <div><dt>Degree</dt><dd>BSc Computer Science</dd></div>
-        <div><dt>Focus</dt><dd>Backend · AI/Data · GenAI</dd></div>
+        <div><dt>Focus</dt><dd>AI agents · Backend · Security</dd></div>
         <div><dt>Languages</dt><dd>Greek, English (C2)</dd></div>
-        <div><dt>Looking for</dt><dd>Junior developer roles</dd></div>
+        <div><dt>Looking for</dt><dd>Junior AI &amp; software roles</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="block" id="academy">
+    <div class="sec-head">
+      <span class="eyebrow">// ai academy</span>
+      <h2>PwC × Code.Hub <span class="grad">AI Academy</span></h2>
+      <p class="muted">Agentic AI Development Bootcamp · 90 hours · Oct – Nov 2026 · selected from dozens of applicants</p>
+    </div>
+    <div class="about">
+      <div>
+        <p>An intensive programme on building AI agents for real work: multi-agent systems with LangGraph and Deep Agents, the Model Context Protocol (MCP), RAG over PostgreSQL/pgvector, Neo4j and ChromaDB, fine-tuning, guardrails and LLM evaluation with LangSmith.</p>
+        <p>We worked like a product team: five fixed roles (Platform, Knowledge, Workflow, Quality, Interface), protected branches, and every change reviewed by a teammate and tested before it was merged. I owned <b>Platform</b> on both projects and reviewed my teammates' pull requests.</p>
+        <p>What I took away: <b>the model proposes, code decides.</b> An agent is only as trustworthy as the checks around it, and you only know it works when you measure it.</p>
+      </div>
+      <dl class="glass facts">
+        <div><dt>Organisers</dt><dd>PwC × Code.Hub</dd></div>
+        <div><dt>Duration</dt><dd>90 hours</dd></div>
+        <div><dt>Team</dt><dd>5 engineers</dd></div>
+        <div><dt>My role</dt><dd>Platform</dd></div>
+        <div><dt>Shipped</dt><dd>2 AI agents</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="approach">
+    <div class="sec-head">
+      <span class="eyebrow">// how i build agents</span>
+      <h2>The model proposes. <span class="grad">Code decides.</span></h2>
+      <p class="muted">Every agent I build follows the same path, so that it finishes a real task and hands back something you can verify.</p>
+    </div>
+    <div class="pipe">
+      <div class="glass stage"><div class="n">01</div><h3>Plan</h3><p>The agent breaks the task into steps and gathers context before it acts.</p><span class="ex">LangGraph · Deep Agents</span></div>
+      <div class="glass stage"><div class="n">02</div><h3>Use tools</h3><p>It reads real systems through tools, with only the permissions it needs.</p><span class="ex">MCP · RAG · Neo4j</span></div>
+      <div class="glass stage"><div class="n">03</div><h3>Check</h3><p>Code re-checks every proposal on current data: budget, feasibility, no duplicates.</p><span class="ex">idempotency · guardrails</span></div>
+      <div class="glass stage"><div class="n">04</div><h3>Ask a human</h3><p>Nothing irreversible happens without approval, and a crash never runs it twice.</p><span class="ex">approval cards · checkpoints</span></div>
+      <div class="glass stage"><div class="n">05</div><h3>Measure</h3><p>Evaluations and red-team attacks on every change, not demos.</p><span class="ex">LangSmith · 105 scenarios</span></div>
     </div>
   </section>
 
@@ -335,7 +402,7 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
       <div>
         <span class="eyebrow">// contact</span>
         <h2 style="margin-top:12px">Let's build something together</h2>
-        <p class="muted" style="max-width:52ch">I'm looking for a junior role in software engineering, backend or AI/data. The fastest way to reach me is email or LinkedIn.</p>
+        <p class="muted" style="max-width:52ch">I'm looking for a junior role in AI engineering, software engineering or backend, remote or in Athens. The fastest way to reach me is email or LinkedIn.</p>
       </div>
       <div class="clinks">
         <button class="clink" type="button" id="copy-mail"><b>Email</b><span id="mail-label">antocharal24@gmail.com</span></button>
@@ -353,13 +420,13 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
 
 <button class="fab" type="button" id="fab" aria-expanded="false" aria-controls="chat" aria-label="Chat with Antonia" title="Chat with Antonia">
   <span class="bub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
-  <span class="lbl">Ask me anything</span>
+  <span class="lbl">✦ Ask my AI</span>
 </button>
 
 <div class="chat" id="chat" role="dialog" aria-label="Chat with Antonia" hidden>
   <header>
     <div class="av">AC</div>
-    <div><strong>Chat with Antonia</strong><small><i></i><span>AI version · based on my CV</span></small></div>
+    <div><strong>Chat with Antonia</strong><small><i></i><span>✦ AI agent · grounded in my CV</span></small></div>
     <button class="x" type="button" id="chat-close" aria-label="Close">✕</button>
   </header>
   <div class="msgs" id="msgs" aria-live="polite"></div>
@@ -374,13 +441,17 @@ footer{padding-block:40px 110px;color:var(--muted);font-size:.85rem;display:flex
 document.documentElement.lang = "en";
 (() => {
 /* ================= CONTENT ================= */
-const ROLES = ["Software Engineer","Backend Developer","AI & Cybersecurity Enthusiast","CTF Player"];
+const ROLES = ["AI Agent Builder","Software Engineer","Platform & Backend","CTF Player"];
 
 const TERM = [
-  ["whoami","antonia charalampaki · cs graduate @ uoc"],
-  ["cat focus.txt","backend · ai · cybersecurity"],
-  ["ls stack/","typescript  node.js  java  python  c  sql"],
-  ["./status --job","● open to junior roles · remote"]
+  ["task",  "find a junior engineer who builds reliable AI agents", true],
+  ["plan",  "read cv → inspect projects → verify → ask a human"],
+  ["tool",  "search_cv(\"ai agents\") → pwc × code.hub ai academy"],
+  ["tool",  "open_project(\"supplyguard-ai\") → role: platform"],
+  ["check", "1,700+ tests · 105 eval scenarios ✓"],
+  ["check", "0 duplicate orders after kill -9 ✓"],
+  ["wait",  "waiting for human approval…"],
+  ["done",  "antonia charalampaki · open to junior ai roles", true]
 ];
 
 const JOBS = [
@@ -396,12 +467,18 @@ const JOBS = [
 ];
 
 const PROJECTS = [
-  { name:"Study Quiz Bot", when:"2026", feat:true, repo:"https://github.com/antonia-charalampaki/study-quiz-bot",
-    tags:["Python","LLM","Gemini API"],
-    desc:"An AI quiz chatbot that generates practice questions from your own course notes, so studying turns into active recall." },
-  { name:"AI Assistants & LLM Lab", when:"Ongoing", feat:true,
-    tags:["Python","LLM","RAG","Embeddings"],
-    desc:"Personal assistant prototypes for exploring prompting, embeddings, vector search and retrieval-augmented generation. AI output gets reviewed, debugged and validated like any other code." },
+  { name:"SupplyGuard AI", when:"Nov 2026 · AI Academy", feat:true,
+    tags:["Python","LangGraph","MCP","PostgreSQL","Neo4j","Evals"],
+    desc:"Capstone. When a supplier is late, the agent finds which customers are at risk and proposes a plan with evidence and cost; nothing is ordered without a human signature. I owned the platform: 7 services with one command, MCP servers (read freely, write only after approval), 4 checks before every order, and crash-safe execution: kill it mid-order, restart, zero duplicate orders. 1,700+ tests · 105 eval scenarios." },
+  { name:"HelpDesk Lite", when:"Nov 2026 · AI Academy", feat:true,
+    tags:["Python","LangGraph","RAG","Neo4j","Evals"],
+    desc:"An assistant for IT support engineers: it extracts the request, asks for missing details, finds the current policy with citations, traces outages through service dependencies, and executes one action only after approval. I owned the platform: Docker Compose, one-command data seeding, shared model and database config, and a checkpointer so workflows resume after a restart." },
+  { name:"Xenia: AI Booking Concierge", when:"2026 · PayPal & AI Hackathon", feat:true,
+    tags:["TypeScript","Node.js","LLM","PayPal API"],
+    desc:"A booking agent any hotel embeds with one line of code: it chats with guests, builds a stay package and checks out through the PayPal Orders v2 API. Secure by design: the model only picks IDs, the server prices the cart, and orders are idempotent." },
+  { name:"Study Quiz Bot", when:"2026", repo:"https://github.com/antonia-charalampaki/study-quiz-bot",
+    tags:["Python","LLM","Gemini API","Ollama"],
+    desc:"Turns your course notes into quizzes and flashcards with grounded generation: every explanation quotes your notes, and code checks the quote exists. Works with Gemini in the cloud or a local Ollama model, with retries and fallback models." },
   { name:"Compiler & Virtual Machine", when:"Feb – May 2025",
     tags:["Compilers","Testing","Systems"],
     desc:"An end-to-end compiler pipeline for a custom language: lexical analysis, parsing, semantic analysis, code generation and execution on a VM, with automated tests and clear error diagnostics." },
@@ -417,17 +494,17 @@ const PROJECTS = [
 ];
 
 const SKILLS = [
-  { ico:"</>", t:"Languages", items:["TypeScript","JavaScript","Java","Python","C","C++","SQL","RISC-V Assembly"] },
-  { ico:"{ }", t:"Backend & Web", items:["Node.js","REST APIs","JDBC","Angular","HTML","CSS"] },
-  { ico:"▦", t:"Data & Databases", items:["MySQL","MariaDB","Relational design","Normalisation","Indexing","SQL analytics"] },
-  { ico:"✦", t:"AI & GenAI", items:["LLM fundamentals","Prompting","Embeddings","Vector search","RAG","AI-assisted coding"] },
-  { ico:"#", t:"Engineering & Security", items:["Git","Linux","Testing","Debugging","Code review","TCP/IP","Burp Suite","OWASP Top 10"] },
+  { ico:"✦", t:"AI & Agents", items:["LangGraph","Deep Agents","LangChain","MCP","Tool calling","RAG","Embeddings & vector search","Structured output (Pydantic)","LLM evaluation (LangSmith)","Guardrails & red-teaming","Claude Code & Codex"] },
+  { ico:"</>", t:"Languages", items:["Python","TypeScript","JavaScript","Java","C","C++","SQL","RISC-V Assembly"] },
+  { ico:"{ }", t:"Backend & Web", items:["Node.js","REST APIs","Docker Compose","JDBC","Angular","HTML","CSS"] },
+  { ico:"▦", t:"Data & Databases", items:["PostgreSQL / pgvector","Neo4j","ChromaDB","MySQL","MariaDB","Relational design","Indexing"] },
+  { ico:"#", t:"Engineering & Security", items:["Git & PR review","Docker","Linux","pytest","Debugging","TCP/IP","Burp Suite","OWASP Top 10"] },
   { ico:"◎", t:"People skills", items:["Client communication","Teamwork","Adaptability","Time management","Ownership"] }
 ];
 
 const COURSES = [["01","Algorithms & Data Structures"],["02","Operating Systems"],["03","Computer Networking"],["04","Compilers"],["05","Files & Databases"],["06","Computer Architecture (RISC-V)"]];
 const BEYOND = [
-  ["⚑","<b>CTF team 0xdeadalus</b> (2023 – now): web & binary exploitation, crypto, reverse engineering, forensics; regular PicoCTF practice."],
+  ["⚑","<b>CTF team 0xdeadalus</b> (2025 – 2026): web & binary exploitation, crypto, reverse engineering, forensics; regular PicoCTF practice."],
   ["✈","<b>Erasmus+</b>: three youth exchanges and trainings across Cyprus, Germany, Greece and Slovakia."],
   ["♞","<b>Chess</b>, <b>classical guitar</b> and <b>singing</b>."],
   ["◉","<b>Photography</b>, including freelance work at event venues."],
@@ -436,15 +513,25 @@ const BEYOND = [
 
 /* ================= KNOWLEDGE BASE FOR THE BOT ================= */
 const KB = `
-NAME: Antonia Charalampaki. Based in Greece and open to remote work.
-HEADLINE: Software Engineer | Backend Developer | AI & Cybersecurity enthusiast. Open to junior roles in software engineering, backend, full-stack, AI or cybersecurity. Plans to continue further studies (e.g. a master's) alongside professional work.
-EDUCATION: BSc in Computer Science, University of Crete, 2022 – July 2026 (graduated). Coursework: Algorithms, Operating Systems, Computer Networking, Compilers, Files & Databases, Assembly (RISC-V).
+NAME: Antonia Charalampaki. Based in Heraklion, Greece; open to remote work or on-site in Athens.
+HEADLINE: Software Engineer building AI agents | Backend | Security. Open to junior roles in AI engineering, software engineering, backend or full-stack. Plans to continue further studies (e.g. a master's) alongside professional work.
+EDUCATION: BSc in Computer Science, University of Crete, 2022 – July 2026 (graduated). Coursework: Algorithms, Operating Systems, Computer Networking, Compilers, Files & Databases, AI, Security, Assembly (RISC-V).
+AI ACADEMY: Agentic AI Development Bootcamp (AI Academy) by PwC and Code.Hub, 90 hours, Oct – Nov 2026. Selected from dozens of applicants. Covered multi-agent systems with LangGraph, Deep Agents, the Model Context Protocol (MCP), RAG with PostgreSQL/pgvector, Neo4j and ChromaDB, fine-tuning, guardrails and LLM evaluation with LangSmith. Worked as a 5-person product team with fixed roles (Platform, Knowledge, Workflow, Quality, Interface), protected branches, every change reviewed by a teammate and tested before merging. Antonia owned the Platform role in both team projects (HelpDesk Lite and SupplyGuard AI) and reviewed teammates' pull requests. Main lesson: the model proposes, code decides; an agent is only as trustworthy as the checks around it, and you know it works only when you measure it.
 EXPERIENCE 1: Junior Backend Developer Intern at Fairlo TechHub, Jun–Sep 2025. Developed Node.js backend functionality for an internal notification system supporting workflows for 10,000+ customers (notifications triggered by code events). Integrated backend logic with an external email service to send automated, personalised emails from predefined templates. Worked on data flows with external services, reliability, debugging and consistency. She was offered a full-time job and declined in order to finish her final year and thesis.
 EXPERIENCE 2: Customer-facing & seasonal roles, summers 2020–2025, in Heraklion, alongside university: receptionist/cashier/waitress at Watercity waterpark (1,000+ customers daily), hostess at large events (up to 800+ guests), car-rental driver at Heraklion Airport (delivery & documentation), freelance event photographer, administrative assistant at a law office, kitchen assistant at an event venue. Built communication, teamwork, time management, multitasking and adaptability.
-PROJECTS: (1) Study Quiz Bot – AI quiz chatbot generating questions from your own course notes (Python, Gemini API), on GitHub. (2) Personal AI assistants & LLM experiments (ongoing) – prompting, LLM workflows, embeddings, vector search, RAG; she reviews, debugs and validates AI output rather than using it uncritically. (3) Compiler & Virtual Machine (Feb–May 2025) – end-to-end pipeline: lexical analysis, parsing, semantic analysis, code generation, VM execution, automated testing and error handling. (4) Full-stack Online Ticket Booking System (Oct–Dec 2024) – Java, JDBC, MariaDB/MySQL; normalised schema, SQL queries, indexing, analytics/reporting, secure handling of payment-related data. (5) Lightweight TCP protocol in C (microTCP, Oct–Dec 2023) – TCP-style protocol over UDP with retransmission, timeouts, fast retransmit and sliding-window flow control. (6) This portfolio website with its résumé chatbot.
-SKILLS: Programming: TypeScript, JavaScript, Java, Python, C, C++, SQL, RISC-V Assembly, some PHP. Backend & web: Node.js, REST APIs, JDBC, HTML, CSS, Angular. Data: MySQL, MariaDB, relational design, normalisation, indexing, SQL analytics. AI: LLM fundamentals, prompt-based workflows, embeddings, vector search, RAG concepts, AI-assisted coding. Engineering & security: Git, Linux, debugging, testing, source-code review, data structures & algorithms, TCP/IP, Burp Suite, OWASP Top 10. Fast typist (70 wpm).
-INTERESTS/FOCUS: Generative AI, cybersecurity, applied ML, distributed systems, blockchain application development.
-EXTRA: University CTF team 0xdeadalus (2023–present): web exploitation, binary exploitation, cryptography, reverse engineering, forensics; regular PicoCTF practice; uses Burp Suite for web app security testing. Erasmus+: three youth exchanges/trainings (Cyprus, Germany, Greece, Slovakia) on diversity, music, politics, sustainability. Hobbies: chess, classical guitar, singing, travelling, photography. Astrophysics award. CPR certification. Driving licences A2, B and skipper (yacht).
+PROJECTS:
+(1) SupplyGuard AI (Nov 2026, AI Academy capstone, team of 5) – AI co-pilot for procurement teams. When a supplier announces a delay, it finds which customers are at risk, compares options with evidence and cost, and proposes a plan in minutes instead of hours; nothing is ordered without a human signature. Antonia owned the Platform: one command (Docker Compose) starts 7 services (PostgreSQL, Neo4j, ChromaDB, a risk-news feed, 2 MCP servers and the app); MCP servers let the agent read the ERP freely but write only after approval; 4 server-side checks before every order (is it what was approved, is it within budget, can it complete on current data, has it already been done) in one Postgres transaction; crash-safe execution: kill the process mid-order, restart, same approval card, zero duplicate orders. Temporary failures are retried; real errors stop and are shown to a human. Team numbers: 31 pull requests, 1,700+ automated tests, 105 evaluation scenarios, 13 red-team attacks, about €0.01 of LLM cost per case (gpt-4.1-mini). Stack: Python, LangGraph, Deep Agents, MCP (FastMCP), Chainlit, PostgreSQL, Neo4j, ChromaDB, LangSmith, Azure OpenAI, Docker.
+(2) HelpDesk Lite (Nov 2026, AI Academy team project, team of 5) – AI assistant for IT support engineers: it extracts the request, asks for missing details, retrieves the current version of the relevant IT policy with citations, traces outages through service dependencies (e.g. VPN Client → VPN Gateway → Identity Provider), and executes one action only after human approval. Antonia owned the Platform: Docker Compose stack (PostgreSQL + pgvector, Neo4j, app), one-command data seeding, shared configuration for Azure OpenAI and LangSmith, a Postgres checkpointer so workflows resume after a restart, Python 3.13 with uv, type checking and test setup. 31 merged pull requests; evaluation 10/10 on the real tools. Stack: Python, LangGraph, LangChain, Chainlit, PostgreSQL/pgvector, Neo4j, LangSmith, Azure OpenAI, Docker.
+(3) Xenia (2026, PayPal & AI Hackathon "Build What's Next with PayPal and AI") – AI booking concierge any hotel embeds with one line of code: it chats with guests, builds a personalised stay package and checks out through the PayPal Orders v2 REST API. Agentic tool calling renders interactive UI (room cards, forms). Secure by design: the model only picks IDs, the server prices the cart, orders are idempotent and availability is re-checked to prevent double booking. Stack: TypeScript, Node.js, Vercel AI SDK, PayPal API, SQLite.
+(4) Study Quiz Bot (2026) – AI study assistant that turns a student's notes (PDF, DOCX, TXT) into quizzes and flashcards with grounded generation: every explanation quotes the notes, and code verifies the quote exists, rejecting unsupported answers. Provider-agnostic LLM layer (Gemini cloud or local Ollama) with retries and fallback models, structured JSON output (Pydantic), adaptive revision of past mistakes and progress charts. Python, Streamlit. On GitHub.
+(5) Compiler & Virtual Machine (Feb–May 2025) – end-to-end pipeline: lexical analysis, parsing, semantic analysis, code generation, VM execution, automated testing and error handling.
+(6) Full-stack Online Ticket Booking System (Oct–Dec 2024) – Java, JDBC, MariaDB/MySQL; normalised schema, SQL queries, indexing, analytics/reporting, secure handling of payment-related data.
+(7) Lightweight TCP protocol in C (microTCP, Oct–Dec 2023) – TCP-style protocol over UDP with retransmission, timeouts, fast retransmit and sliding-window flow control.
+(8) This portfolio website with its résumé chatbot.
+HOW SHE WORKS WITH AI: uses Claude Code and Codex every day, inside a disciplined workflow: she reviews, tests and verifies what they produce. Cares about where agents break and about making them reliable: planning, tool use, human approval, checks and evaluations rather than demos.
+SKILLS: Programming: Python, TypeScript, JavaScript, Java, C, C++, SQL, RISC-V Assembly, some PHP. AI & agents: LangGraph, Deep Agents, LangChain, MCP, tool calling, RAG, embeddings, vector search, structured output (Pydantic), LLM evaluation and tracing (LangSmith), guardrails and red-teaming, multiple providers (Azure OpenAI, Gemini, local Ollama), PyTorch, Claude Code, Codex. Backend & web: Node.js, REST APIs, Docker, Docker Compose, JDBC, HTML, CSS, Angular. Data: PostgreSQL/pgvector, Neo4j, ChromaDB, MySQL, MariaDB, relational design, normalisation, indexing, SQL analytics. Engineering & security: Git (pull-request review, protected branches), Linux, pytest, mypy, uv, debugging, testing, source-code review, data structures & algorithms, TCP/IP, Burp Suite, OWASP Top 10. Fast typist (70 wpm).
+INTERESTS/FOCUS: AI agents and their reliability, generative AI, cybersecurity, applied ML, distributed systems.
+EXTRA: University CTF team 0xdeadalus (2025–2026): web exploitation, binary exploitation, cryptography, reverse engineering, forensics; regular PicoCTF practice; uses Burp Suite for web app security testing. Erasmus+: three youth exchanges/trainings (Cyprus, Germany, Greece, Slovakia) on diversity, music, politics, sustainability. Hobbies: chess, classical guitar, singing, travelling, photography. Astrophysics award. CPR certification. Driving licences A2, B and skipper (yacht).
 LANGUAGES: Greek (native), English (C2).
 CONTACT: email antocharal24@gmail.com, LinkedIn linkedin.com/in/antonia-charalampaki, GitHub github.com/antonia-charalampaki.
 `;
@@ -465,28 +552,31 @@ ${KB}`;
 /* Chat topics: each one is a button with a curated answer and the follow-up options to offer next */
 const TOPICS = {
   about:       { label:"About me", k:["about","who are you","yourself","introduce","background"],
-                 a:"I'm a Computer Science graduate from the University of Crete (July 2026). I build backend systems, explore AI and LLMs, and I'm drawn to cybersecurity through CTF competitions. I'm looking for my first full-time role as a junior engineer.",
-                 next:["skills","experience","projects","availability"] },
+                 a:"I'm a Computer Science graduate from the University of Crete (July 2026) who builds AI agents and backend systems. I just finished the PwC × Code.Hub AI Academy, where I owned the platform for two team-built agents. I'm drawn to cybersecurity through CTF competitions, and I'm looking for my first full-time role.",
+                 next:["academy","skills","projects","availability"] },
   skills:      { label:"Tech stack", k:["skill","stack","tech","language","know","tools","framework"],
-                 a:"I work with TypeScript, JavaScript, Java, Python, C/C++ and SQL. On the backend I use Node.js, REST APIs and JDBC, with MySQL/MariaDB for data. I'm also exploring LLMs, embeddings, vector search and RAG, and I practise security with Burp Suite and the OWASP Top 10.",
+                 a:"Python and TypeScript are my main languages, plus Java, C/C++ and SQL. For AI agents I use LangGraph, Deep Agents, LangChain, MCP, RAG and LangSmith for evaluation; for data PostgreSQL/pgvector, Neo4j and ChromaDB; and everything runs in Docker. I also practise security with Burp Suite and the OWASP Top 10.",
                  next:["projects","ai","security","experience"] },
   experience:  { label:"Experience", k:["experience","intern","work","job","fairlo","employ"],
                  a:"I was a Junior Backend Developer intern at Fairlo TechHub (Jun–Sep 2025), building Node.js functionality for a notification system serving 10,000+ customers and integrating it with an external email service. I was offered a full-time role and chose to finish my degree first. I also worked customer-facing seasonal jobs every summer from 2020 to 2025.",
                  next:["skills","projects","availability","contact"] },
   projects:    { label:"Projects", k:["project","built","github","portfolio","made","build"],
-                 a:"A few highlights: Study Quiz Bot (Python + Gemini API, it generates quiz questions from course notes), my LLM/RAG assistant experiments, a full compiler with a virtual machine, a Java/JDBC/MySQL ticket booking system, and microTCP, a TCP-style protocol over UDP in C.",
+                 a:"Highlights: SupplyGuard AI, a procurement agent that never orders without a human signature (I owned its platform: MCP, approval checks, crash-safe execution); HelpDesk Lite, an IT-support agent; Xenia, a hotel booking agent with PayPal payments; Study Quiz Bot; plus a compiler with a VM and microTCP in C.",
                  next:["ai","skills","experience","contact"] },
+  academy:     { label:"AI Academy", k:["academy","bootcamp","pwc","code.hub","codehub","course","training","supplyguard","helpdesk"],
+                 a:"I took part in the PwC × Code.Hub AI Academy (Agentic AI Development Bootcamp, 90 hours, Oct – Nov 2026), selected from dozens of applicants. In a team of five we built two agents, HelpDesk Lite and SupplyGuard AI, and I owned the Platform role: Docker, databases, MCP servers and the checks around every action. My main lesson: the model proposes, code decides.",
+                 next:["ai","projects","skills","contact"] },
   ai:          { label:"AI work", k:["ai","llm","rag","gen","machine","gpt","gemini","model"],
-                 a:"AI is what I'm exploring most right now: I build assistant prototypes with prompting, embeddings, vector search and RAG, and I made Study Quiz Bot with the Gemini API. I treat AI output like any other code: reviewed, tested and verified.",
+                 a:"Building reliable AI agents is my focus. At the PwC × Code.Hub AI Academy I owned the platform for two agents: MCP servers so the agent can read but only write after approval, checks before every action, and execution that survives a crash without duplicates. We measured them with 105 evaluation scenarios and 13 red-team attacks. I use Claude Code and Codex daily and review everything they write.",
                  next:["projects","security","availability","contact"] },
   security:    { label:"Cybersecurity & CTF", k:["ctf","security","cyber","hack","burp","owasp","pentest"],
-                 a:"I've been on the University of Crete CTF team 0xdeadalus since 2023, working on web and binary exploitation, cryptography, reverse engineering and forensics. I practise regularly on PicoCTF and use Burp Suite for web application testing.",
+                 a:"From 2025 to 2026 I was on the University of Crete CTF team 0xdeadalus, working on web and binary exploitation, cryptography, reverse engineering and forensics. I practise regularly on PicoCTF and use Burp Suite for web application testing.",
                  next:["skills","ai","availability","contact"] },
   education:   { label:"Education", k:["study","studies","degree","university","educat","school","course"],
                  a:"I have a BSc in Computer Science from the University of Crete (2022 – July 2026), with coursework in algorithms, operating systems, networking, compilers, databases and RISC-V assembly. I plan to keep studying alongside work, possibly with a master's.",
                  next:["projects","experience","skills","contact"] },
   availability:{ label:"Availability", k:["available","looking","role","position","remote","hire","hiring","open to","relocat","start"],
-                 a:"Yes, I'm open to junior roles in software engineering, backend, full-stack, AI or cybersecurity. I'm based in Greece and open to remote work. For details like a start date, email me at antocharal24@gmail.com.",
+                 a:"Yes, I'm open to junior roles in AI engineering, software engineering, backend or full-stack. I'm based in Greece and open to remote work or on-site in Athens. For details like a start date, email me at antocharal24@gmail.com.",
                  next:["experience","skills","contact","about"] },
   beyond:      { label:"Beyond code", k:["hobb","interest","free time","fun","outside","erasmus","chess","guitar"],
                  a:"Outside code I play chess and classical guitar, sing, travel and take photos. I've taken part in three Erasmus+ programmes and I received an astrophysics award.",
@@ -495,7 +585,7 @@ const TOPICS = {
                  a:"You can reach me at antocharal24@gmail.com or on LinkedIn (linkedin.com/in/antonia-charalampaki). My code is at github.com/antonia-charalampaki. I usually reply within a day or two.",
                  next:["availability","projects","about"] }
 };
-const START = ["about","skills","experience","projects","availability","contact"];
+const START = ["about","academy","projects","skills","experience","availability","contact"];
 const GREET = "Hi, I'm Antonia! Well, the AI version of me, based on my CV. Pick a topic below or type your own question.";
 const FALLBACK = "That's something I'd rather answer personally. Pick one of the topics below, or email me at antocharal24@gmail.com.";
 const NO_HINT = ["contact"]; // options always available at the end of each list
@@ -566,18 +656,21 @@ function startRoles(){
 }
 function startTerm(){
   const pre = $("#term");
-  const line = ([c,o]) => `<span class="p">➜</span> <span class="c">~</span> ${esc(c)}\n<span class="${o.startsWith("●")?"ok":"o"}">${esc(o)}</span>\n`;
-  pre.innerHTML = TERM.map(line).join("\n"); // complete at rest first
+  const icon = {task:"▸",plan:"◆",tool:"⚙",check:"✓",wait:"⏸",done:"●"};
+  const line = ([k,v,hi], typed) => `<span class="k ${k}">${icon[k]} ${k}</span> <span class="v${hi?" hi":""}">${esc(typed ?? v)}</span>`;
+  pre.innerHTML = TERM.map(t => line(t)).join("\n"); // complete at rest first
   if (reduce) return;
-  let li = 0, ci = 0, out = "";
+  let li = 0, ci = 0, out = [];
   const step = () => {
-    if (li >= TERM.length){ pre.innerHTML = out + `<span class="p">➜</span> <span class="c">~</span> <span class="cursor" style="display:inline-block;width:.6ch;background:var(--amber);animation:blink 1s steps(1) infinite">&nbsp;</span>`; return; }
-    const [c] = TERM[li];
-    if (ci <= c.length){
-      pre.innerHTML = out + `<span class="p">➜</span> <span class="c">~</span> ${esc(c.slice(0,ci))}`; ci++;
-      setTimeout(step, 38);
+    if (li >= TERM.length){ setTimeout(()=>{ out = []; li = 0; ci = 0; step(); }, 6000); return; }
+    const t = TERM[li], v = t[1];
+    if (ci <= v.length){
+      pre.innerHTML = out.concat(line(t, v.slice(0,ci)) + (t[0]==="tool"&&ci<v.length?' <span class="spin">◌</span>':"")).join("\n");
+      ci += t[0]==="task"||t[0]==="done" ? 1 : 2;
+      setTimeout(step, 22);
     } else {
-      out += line(TERM[li]) + "\n"; li++; ci = 0; pre.innerHTML = out; setTimeout(step, 420);
+      out.push(line(t)); li++; ci = 0; pre.innerHTML = out.join("\n");
+      setTimeout(step, t[0]==="wait" ? 1400 : 380);
     }
   };
   setTimeout(()=>{ pre.innerHTML=""; step(); }, 600);
@@ -609,8 +702,8 @@ function setupCanvas(){
   const cv = $("#net"), ctx = cv.getContext("2d");
   let W, H, nodes = [], packets = [], dpr = Math.min(2, devicePixelRatio||1);
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  let cLine, cNode, cPkt, cPkt2;
-  const readColors = () => { cLine = css("--muted"); cNode = css("--teal"); cPkt = css("--coral"); cPkt2 = css("--amber"); };
+  let cLine, cNode, cPkt, cPkt2, cPkt3;
+  const readColors = () => { cLine = css("--muted"); cNode = css("--teal"); cPkt = css("--coral"); cPkt2 = css("--amber"); cPkt3 = css("--violet"); };
   const resize = () => {
     W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     const n = Math.round(Math.min(70, W*H/22000));
@@ -637,7 +730,7 @@ function setupCanvas(){
       if (d < D){
         ctx.globalAlpha = (1-d/D)*.22; ctx.strokeStyle = cLine;
         ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-        if (!reduce && Math.random() < .0009 && packets.length < 14) packets.push({a,b,t:0,c:Math.random()<.5?cPkt:cPkt2});
+        if (!reduce && Math.random() < .0009 && packets.length < 14) packets.push({a,b,t:0,c:[cPkt,cPkt2,cPkt3][Math.floor(Math.random()*3)]});
       }
     }
     ctx.globalAlpha = .55; ctx.fillStyle = cNode;
